@@ -1,7 +1,7 @@
 /* The Family Field Books — the shelf's own offline copy.
    Its scope is /diary/ only. It never touches the Ooty notebook, which has
    its own worker under /diary/ooty/, and it only removes "fieldbooks-" caches. */
-const CACHE = "fieldbooks-v1";
+const CACHE = "fieldbooks-v2";
 const CORE = [
   "./",
   "./index.html",

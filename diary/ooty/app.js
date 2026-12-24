@@ -15,7 +15,7 @@
 
   const DAYS = DATA.meta.days;
   const TABS = ["today", "route", "diary", "money"];
-  const STORE = "ooty-trip-2027-app";
+  const STORE = "ooty-trip-2027-app-v2";
 
   const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -199,7 +199,7 @@
     }).join("");
     return `<div class="tape-shell" aria-label="Choose a day">
       <div class="shell tape-inner">
-        <div class="tape-meta"><span>The ${DAYS} days · 30 Jan — 21 Feb</span><strong>${esc(stateLine())}</strong></div>
+        <div class="tape-meta"><span>The ${DAYS} days · ${esc(DATA.meta.dateShort)}</span><strong>${esc(stateLine())}</strong></div>
         <div class="tape-scroller">${chips}</div>
       </div>
     </div>`;
@@ -363,27 +363,18 @@
       "M 278 369 C 282 323 321 294 362 288 C 401 258 455 251 488 279 C 527 291 545 322 536 352 C 546 388 512 411 475 407 C 432 431 384 415 349 401 C 316 411 275 401 278 369Z"
     ];
     const legs = [
-      { d: "M787 510 C733 475 684 468 608 411 C566 376 523 404 466 398 C443 390 390 341 366 312", c: DATA.chapters[0].color },
-      { d: "M366 312 C400 333 421 390 454 402", c: DATA.chapters[2].color },
-      { d: "M454 402 C468 365 495 341 520 316", c: DATA.chapters[3].color },
-      { d: "M520 316 C484 282 409 249 346 235", c: DATA.chapters[4].color },
-      { d: "M346 235 C403 307 476 353 608 411", c: DATA.chapters[5].color },
-      { d: "M608 411 C685 445 733 468 787 510", c: DATA.chapters[5].color }
+      { d: "M787 510 C733 465 673 449 608 411 C541 365 458 327 366 312", c: DATA.chapters[0].color },
+      { d: "M366 312 C470 348 540 409 608 411 C678 464 732 491 787 510", c: DATA.chapters[4].color }
     ];
     const trips = [
       { d: "M366 312 C333 295 303 280 283 251", x: 283, y: 251, lx: 269, ly: 246, an: "end", t: "Pykara" },
-      { d: "M366 312 C335 330 310 346 283 357", x: 283, y: 357, lx: 270, ly: 372, an: "end", t: "Avalanche" },
       { d: "M366 312 C379 303 391 296 405 286", x: 405, y: 286, lx: 419, ly: 278, an: "start", t: "Doddabetta" },
-      { d: "M520 316 C540 333 558 350 579 364", x: 579, y: 364, lx: 572, ly: 386, an: "end", t: "Catherine Falls" },
-      { d: "M346 235 C326 218 311 199 300 180", x: 300, y: 180, lx: 300, ly: 168, an: "middle", t: "Needle Rock" }
+      { d: "M366 312 C405 335 429 387 454 402", x: 454, y: 402, lx: 468, ly: 435, an: "start", t: "Coonoor" }
     ];
     const stops = [
-      { x: 787, y: 510, lx: 787, ly: 543, an: "middle", t: "Potheri", c: DATA.chapters[5].color },
+      { x: 787, y: 510, lx: 787, ly: 543, an: "middle", t: "Potheri", c: DATA.chapters[4].color },
       { x: 608, y: 411, lx: 620, ly: 399, an: "start", t: "Salem", c: DATA.chapters[0].color },
-      { x: 366, y: 312, lx: 344, ly: 305, an: "end", t: "Ooty", c: DATA.chapters[1].color },
-      { x: 454, y: 402, lx: 468, ly: 435, an: "start", t: "Coonoor", c: DATA.chapters[2].color },
-      { x: 520, y: 316, lx: 536, ly: 337, an: "start", t: "Kotagiri", c: DATA.chapters[3].color },
-      { x: 346, y: 235, lx: 327, ly: 217, an: "end", t: "Masinagudi", c: DATA.chapters[4].color }
+      { x: 366, y: 312, lx: 344, ly: 305, an: "end", t: "Ooty", c: DATA.chapters[1].color }
     ];
     const tripMarks = trips.map((t) => `<path class="map-trip-leg" d="${t.d}"/><circle cx="${t.x}" cy="${t.y}" r="3.2" fill="var(--accent)"/>`).join("");
     const tripLabels = trips.map((t) => `<text x="${t.lx}" y="${t.ly}" class="map-trip-label" text-anchor="${t.an}">${t.t}</text>`).join("");
@@ -391,8 +382,8 @@
     const stopDots = stops.map((s) => `<circle class="map-point-ring" cx="${s.x}" cy="${s.y}" r="10" stroke="${s.c}"/><circle class="map-point" cx="${s.x}" cy="${s.y}" r="4.6" fill="${s.c}"/>`).join("");
     const stopLabels = stops.map((s) => `<text x="${s.lx}" y="${s.ly}" class="map-label" text-anchor="${s.an}">${s.t}</text>`).join("");
     return `<svg class="map-svg" viewBox="0 0 860 560" role="img" aria-labelledby="map-title map-desc">
-      <title id="map-title">A sketch map of the Nilgiri loop</title>
-      <desc id="map-desc">Overnight stops at Potheri, Salem, Ooty, Coonoor, Kotagiri and Masinagudi, with dotted day trips to Pykara, Avalanche, Doddabetta, Catherine Falls and Needle Rock. Schematic, not to scale.</desc>
+      <title id="map-title">A sketch map of five days in the Nilgiris</title>
+      <desc id="map-desc">Road stops at Potheri, Salem and Ooty, with dotted day trips to Pykara, Doddabetta and Coonoor. Ooty is the base for four nights. Schematic, not to scale.</desc>
       <defs><pattern id="ootyDots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.05" fill="var(--line)" opacity=".7"/></pattern></defs>
       <rect width="860" height="560" fill="var(--bg-2)"/>
       <rect width="860" height="560" fill="url(#ootyDots)"/>
@@ -403,14 +394,16 @@
       <g>${routePaths}</g>
       <g>${stopDots}</g>
       <g>${stopLabels}${tripLabels}</g>
+      <text x="530" y="502" class="map-micro" text-anchor="start">DAY 1 UP · DAY 5 HOME</text>
       <g class="map-compass"><path d="M805 64v27M805 64l-5 9M805 64l5 9" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round"/><text x="805" y="54" text-anchor="middle" class="map-compass">N</text></g>
     </svg>`;
   }
 
   function elevationSvg() {
     const pts = [
-      [45, 40, "Potheri", "start"], [155, 278, "Salem", "middle"], [260, 330, "", "middle"], [390, 2240, "Ooty", "middle"],
-      [500, 1850, "Coonoor", "middle"], [610, 1800, "Kotagiri", "middle"], [720, 900, "Masinagudi", "middle"], [835, 278, "Salem", "middle"], [920, 40, "Potheri", "end"]
+      [45, 40, "Potheri", "start"], [155, 278, "Salem", "middle"], [260, 330, "", "middle"],
+      [385, 2240, "Ooty", "middle"], [495, 1850, "Coonoor", "middle"], [600, 2240, "Ooty", "middle"],
+      [715, 330, "", "middle"], [830, 278, "Salem", "middle"], [920, 40, "Potheri", "end"]
     ];
     const top = 52, bottom = 195;
     const y = (alt) => bottom - (alt / 2300) * (bottom - top);
@@ -431,7 +424,7 @@
     const grid = [0, 1000, 2000].map((a) => `<line class="elev-grid" x1="38" x2="950" y1="${y(a)}" y2="${y(a)}"/><text class="elev-axis" x="2" y="${y(a) + 3}">${a === 0 ? "0" : num(a) + " m"}</text>`).join("");
     const labels = pts.map((p, i) => p[2] ? `<circle class="elev-dot" cx="${p[0]}" cy="${xy[i][1]}" r="${p[1] > 2000 ? 4 : 3}"/><text class="elev-label" x="${p[0]}" y="226" text-anchor="${p[3]}">${p[2]}</text><text class="elev-alt" x="${p[0]}" y="242" text-anchor="${p[3]}">${p[1] ? num(p[1]) + " m" : ""}</text>` : "").join("");
     return `<svg class="elev-svg" viewBox="0 0 960 252" role="img" aria-labelledby="elev-title elev-desc">
-      <title id="elev-title">Elevation profile of the loop</title><desc id="elev-desc">From 40 metres at Potheri up to 2,240 metres at Ooty, then down through Coonoor, Kotagiri and Masinagudi and home again.</desc>
+      <title id="elev-title">Elevation profile of the five days</title><desc id="elev-desc">From 40 metres at Potheri up to 2,240 metres at Ooty, one day down in Coonoor, and the long road home.</desc>
       ${grid}
       <path class="elev-area" d="${area}"/>
       <path class="elev-line" d="${line}"/>
@@ -441,13 +434,14 @@
 
   function viewRoute() {
     const chapterStarts = DATA.chapters.map((_, ci) => DATA.days.find((d) => d.ch === ci));
+    const chapterWord = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"][DATA.chapters.length] || String(DATA.chapters.length);
     const chapterButtons = DATA.chapters.map((c, ci) => {
       const first = chapterStarts[ci];
       const chapterDays = DATA.days.filter((d) => d.ch === ci);
       const last = chapterDays[chapterDays.length - 1];
       return `<button type="button" class="chapter-btn" data-act="go-day" data-day="${first.n}" style="--ch:${c.color}" aria-label="Open day ${first.n}: ${esc(c.name)}">
         <span class="ch-roman">${c.id}</span><span class="ch-dot"></span>
-        <span><span class="chapter-name">${esc(c.name)}</span><span class="chapter-days">Days ${first.n}–${last.n}${first.n === last.n ? "" : ""}</span></span>
+        <span><span class="chapter-name">${esc(c.name)}</span><span class="chapter-days">${first.n === last.n ? `Day ${first.n}` : `Days ${first.n}–${last.n}`}</span></span>
         <span class="ch-arrow" aria-hidden="true">→</span>
       </button>`;
     }).join("");
@@ -465,23 +459,23 @@
       <div class="shell">
         <header class="page-head">
           <p class="eyebrow">The route · ${DAYS} days, ${DATA.meta.nights} nights</p>
-          <h1>A slow loop around the Nilgiris.</h1>
-          <p class="lede">Two long roads at the start and end, six bases in between. The line is a sketch and not to scale; the numbers are a planning estimate. The full climb from Mettupalayam is 36 hairpins — a morning job, never an evening one.</p>
+          <h1>Two long roads, three slow days.</h1>
+          <p class="lede">The long road up, three days in the high country, and the same road home. The line is a sketch and not to scale; the numbers are a plan, not a promise. The 36 hairpins from Mettupalayam are a daylight job, never an evening one.</p>
         </header>
         <div class="route-top">
           <div class="map-card">
             ${mapSvg()}
             <div class="map-foot">
-              <div class="map-legend"><span><i class="legend-dot"></i>Overnight stop</span><span><i class="legend-dash"></i>Day trip</span></div>
+              <div class="map-legend"><span><i class="legend-dot"></i>Road stop</span><span><i class="legend-dash"></i>Day trip</span></div>
               <span>Sketch map · not to scale</span>
             </div>
           </div>
           <section class="chapter-card" aria-labelledby="chapters-title">
-            <p class="eyebrow no-rule">Six small chapters</p>
+            <p class="eyebrow no-rule">${chapterWord} small chapters</p>
             <h2 id="chapters-title">The shape of the trip</h2>
             <p>Tap a chapter to turn to its first day.</p>
             <div class="chapter-list">${chapterButtons}</div>
-            <p class="chapter-foot">${num(totalKms)} km of planned driving · local loops and day trips not included</p>
+            <p class="chapter-foot">${num(totalKms)} km of planned driving · a plan, not a promise</p>
           </section>
         </div>
         <section class="elev-card" aria-labelledby="elev-copy-title">
@@ -495,14 +489,14 @@
         <section class="roadbook" aria-labelledby="roadbook-title">
           <div class="roadbook-top"><h2 id="roadbook-title">The road, day by day</h2><p>${DAYS} days · tap one to open</p></div>
           <div class="ledger">
-            <div class="ledger-col">${ledgerRows.slice(0, 12).join("")}</div>
-            <div class="ledger-col">${ledgerRows.slice(12).join("")}</div>
+            <div class="ledger-col">${ledgerRows.slice(0, Math.ceil(ledgerRows.length / 2)).join("")}</div>
+            <div class="ledger-col">${ledgerRows.slice(Math.ceil(ledgerRows.length / 2)).join("")}</div>
           </div>
         </section>
         <div class="road-notes">
-          <article class="road-note"><span class="num">01</span><h3>Fill before the climb</h3><p>Top up at Mettupalayam on Day 2 — don’t rely on the small ghat pumps. Do it again before leaving the hills.</p></article>
-          <article class="road-note"><span class="num">02</span><h3>Do the hairpins by day</h3><p>The ghat roads are a morning job. If the mist comes down, headlights on, pull into a bay only where it is safe, and let it pass.</p></article>
-          <article class="road-note"><span class="num">03</span><h3>The blue train, on Tuesday</h3><p>56136 leaves Coonoor at 10:40 and reaches Ooty at 11:55. Return on 56137 at 14:00, back at 15:05. Daily service; book on IRCTC.</p></article>
+          <article class="road-note"><span class="num">01</span><h3>Fill before the climb</h3><p>Top up at Mettupalayam on Day 1 — don’t rely on the small ghat pumps. Do it again before leaving Ooty on Day 5.</p></article>
+          <article class="road-note"><span class="num">02</span><h3>Do the hairpins by day</h3><p>The ghat roads are a daylight job. If the mist comes down, headlights on, pull into a bay only where it is safe, and let it pass.</p></article>
+          <article class="road-note"><span class="num">03</span><h3>The blue train, on Friday</h3><p>56139 leaves Ooty at 09:15 and reaches Coonoor at 10:20. Return on 56137 at 14:00, back at 15:05. Daily service; book on IRCTC.</p></article>
         </div>
       </div>
     </div>`;

@@ -19,7 +19,7 @@ The shelf is at [`diary/`](diary/) and so far holds:
 | Volume | Trip | Where |
 | --- | --- | --- |
 | I | Kerala by road · 24 Oct–1 Nov 2026 | this app (the site root) |
-| II | The Nilgiri Notebook · 30 Jan–21 Feb 2027 · 23 days | [`diary/ooty/`](diary/ooty/) |
+| II | The Nilgiri Notebook · 30 Dec 2026–3 Jan 2027 · 5 days | [`diary/ooty/`](diary/ooty/) |
 | III | The next road | a blank cover on the shelf |
 
 Each volume has its own theme, data and service worker. The root `sw.js` now

@@ -10,7 +10,7 @@ app with its own palette, type, data and offline cache.
 | Volume | Trip | Where |
 | --- | --- | --- |
 | I | Kerala by road · 24 Oct–1 Nov 2026 · 9 days | the app at the site root — [`../`](../) |
-| II | The Nilgiri Notebook · 30 Jan–21 Feb 2027 · 23 days | [`ooty/`](ooty/) |
+| II | The Nilgiri Notebook · 30 Dec 2026–3 Jan 2027 · 5 days | [`ooty/`](ooty/) |
 | III | The next road | still a blank cover, kept here |
 
 The root Kerala app is deliberately unchanged in its UI, data and app code.
@@ -24,18 +24,13 @@ books' offline copies from overwriting each other.
 
 ## Volume II — The Nilgiri Notebook
 
-![The Nilgiri Notebook — the Pykara day](ooty/preview.jpg)
+![The Nilgiri Notebook — Above the clouds, day two in Ooty](ooty/preview.jpg)
 
-A 23-day family diary and plan for a slow loop through the Nilgiri hills:
-**Saturday 30 January to Sunday 21 February 2027** (22 nights, the third Sunday
-return being taken as 21 February; the whole range is counted as 23 days).
+A five-day family diary and plan for New Year in the Nilgiri hills:
+**Wednesday 30 December 2026 to Sunday 3 January 2027** (4 nights, all in Ooty).
 
-- **Ooty** — 7 nights, 31 Jan–7 Feb
-- **Coonoor** — 6 nights, 7–13 Feb
-- **Kotagiri** — 5 nights, 13–18 Feb
-- **Masinagudi** — 2 nights, 18–20 Feb
-- **Salem** — 1 night each way, 30 Jan and 20 Feb
-- **Home** — Potheri, 21 Feb
+- **Ooty** — 4 nights, 30 Dec–3 Jan: one base for New Year, with three whole days to explore from it
+- **Home** — Potheri, 3 Jan
 
 The plan is a planning estimate, not a set of bookings. Opening hours and fares
 were checked in **December 2026**; confirm again before you go.
@@ -47,13 +42,13 @@ were checked in **December 2026**; confirm again before you go.
   card with directions. Tap any stop for its full sheet. Every stop can be
   marked done or skipped.
 - **Route** — a hand-drawn schematic map, the chapter list, an elevation profile
-  from 40 m to 2,240 m, and all 23 days as a day-by-day ledger. It also has the
-  road notes and the four-of-us family photographs.
-- **Diary** — one blank page per day, 23 of them. Writing is saved on this phone
+  from 40 m to 2,240 m, and all 5 days as a day-by-day ledger. It also has the
+  road notes.
+- **Diary** — one blank page per day, 5 of them. Writing is saved on this phone
   (`localStorage`), never uploaded. Filter by chapter, or open **Read the written
   pages** for a clean reading view of everything filled in so far.
-- **Money** — rough total ₹2,24,400 for the four of us, where the nights fall,
-  the shortlist for each base, and the 26 Before-we-go ticks.
+- **Money** — rough total ₹64,500 for the four of us, where the nights fall,
+  the Ooty shortlist, and the 22 Before-we-go ticks.
 
 There is a day/night appearance switch in the masthead. It starts from the
 phone's preference and remembers a choice in `localStorage["ooty-theme"]`. In
@@ -77,8 +72,8 @@ small library home linking to all volumes.
 Useful preview URLs:
 
 ```
-http://127.0.0.1:8899/diary/ooty/?now=2027-02-04T10:00   # a mid-trip day
-http://127.0.0.1:8899/diary/ooty/?day=11&tab=today        # directly to day 11
+http://127.0.0.1:8899/diary/ooty/?now=2027-01-01T10:00   # a mid-trip day
+http://127.0.0.1:8899/diary/ooty/?day=4&tab=today         # directly to day 4
 http://127.0.0.1:8899/diary/ooty/?tab=diary               # the diary
 http://127.0.0.1:8899/diary/ooty/?tab=money               # the budget
 http://127.0.0.1:8899/diary/                           # the family shelf
@@ -88,7 +83,7 @@ http://127.0.0.1:8899/diary/                           # the family shelf
 
 | Key | What it holds |
 | --- | --- |
-| `ooty-trip-2027-app` | `{[done], skip, entries, prep}` for this notebook's stops, diary pages and prep ticks |
+| `ooty-trip-2027-app-v2` | `{[done], skip, entries, prep}` for this notebook's stops, diary pages and prep ticks |
 | `ooty-theme` | `light` or `dark` |
 
 Ticks, diary text and appearance are per-device. Nothing is sent anywhere. The
@@ -102,13 +97,13 @@ notebook is marked `noindex, nofollow`; it is a private family book.
 | `diary/shelf.css` | Shelf theme: deep plum, brass and book covers |
 | `diary/shelf.js` | Registers the shelf worker and updates older site workers |
 | `diary/manifest.webmanifest` | Shelf PWA: "The Family Field Books" |
-| `diary/sw.js` | Shelf worker, cache `fieldbooks-v1`; ignores `ooty/` |
+| `diary/sw.js` | Shelf worker, cache `fieldbooks-v2`; ignores `ooty/` |
 | `diary/icons/` | Shelf home-screen icons (three books on a shelf) |
 | `diary/ooty/index.html` | The Nilgiri Notebook shell, theme script, navigation, dialogs |
 | `diary/ooty/data.js` | **All content and all planning data** — days, stops, photos, bases, money, prep lists |
 | `diary/ooty/ooty.css` | Notebook theme and layout |
 | `diary/ooty/app.js` | Renderer, state, diary, sheets, map and chart drawing |
-| `diary/ooty/sw.js` | Notebook worker, cache `nilgiri-v2`; only deletes `nilgiri-` caches |
+| `diary/ooty/sw.js` | Notebook worker, cache `nilgiri-v4`; only deletes `nilgiri-` caches |
 | `diary/ooty/manifest.webmanifest` | "The Nilgiri Notebook" PWA with Today/Route/Diary/Money shortcuts |
 | `diary/ooty/assets/fonts/` | Newsreader (upright + italic), IBM Plex Sans, IBM Plex Mono; OFL licence files |
 | `diary/ooty/assets/plates/` | 17 graded 1200-ish px photographs |
@@ -118,22 +113,21 @@ notebook is marked `noindex, nofollow`; it is a private family book.
 
 ### Data notes
 
-- 23 days, 22 nights. Driving total **1,621 km** (local running miles; fuel is
-  budgeted for 1,650 km).
-- 6 chapters: I Up the ghat (days 1–2), II The high country (3–8), III The tea
-  side (9–14), IV The quiet ridge (15–19), V The foothills (20–21), VI The road
-  home (22–23).
-- Five bases: Salem, Ooty, Coonoor, Kotagiri, Masinagudi. Shortlists are
-  unbooked options, not reservations. The Ooty room request is for a heater,
-  24-hour hot water, parking and a family room.
-- Budget: Stays ₹1,36,500 · Fuel ₹15,000 · Tolls & parking ₹3,500 · Food ₹41,400
-  · Entries, boats & train ₹16,000 · Buffer ₹12,000 · **Total ₹2,24,400**.
+- 5 days, 4 nights. Driving total **1,190 km** (fuel is budgeted for 1,200 km
+  with local running).
+- 5 chapters: I Up the ghat (day 1), II One day in Ooty (2), III The tea side
+  (3), IV Pykara & the pines (4), V The road home (5).
+- One base: Ooty (4 nights), then home at Potheri on 3 Jan. The Ooty shortlist
+  is unbooked options, not reservations. Room request: heater, 24-hour hot
+  water, parking and a family room. New Year week is peak season.
+- Budget: Stays ₹32,000 · Fuel ₹11,000 · Tolls & parking ₹2,500 · Food ₹10,000
+  · Entries, boats & train ₹4,000 · Buffer ₹5,000 · **Total ₹64,500**.
 - Key plan facts to re-check before travel: the Nilgiri Mountain Railway
-  Coonoor–Ooty timetable and specials; the Avalanche forest checkpost safari
-  (private cars normally stop at the gate; use the Forest Department jeeps /
-  eco bus); Mudumalai safari tickets are same-day at the gate; Pykara boating
-  had restrictions in late 2026; botanical-garden hours vary by season. Every
-  day's field notes carry the relevant caveat.
+  Coonoor–Ooty services on Friday 1 January (56139 09:15 → 10:20, 56137 14:00
+  → 15:05); New Year opening hours for the Botanical Garden, boat house and tea
+  factory; Pykara boating restrictions (a handful of electric boats, lake
+  10:00–16:00); Doddabetta entry. Every day's field notes carry the relevant
+  caveat.
 
 ### Changing it
 
@@ -142,8 +136,8 @@ notebook is marked `noindex, nofollow`; it is a private family book.
   photo, sub, timeline[(time,name,text,q,tag,tip)], notes[], rain, prompt`.
   Photos are looked up by key.
 - After changing anything in `diary/ooty/`, bump `CACHE` in
-  `diary/ooty/sw.js` from `nilgiri-v2` to the next number. Do the same for
-  `fieldbooks-v1` in `diary/sw.js` after changing the shelf.
+  `diary/ooty/sw.js` from `nilgiri-v4` to the next number. Do the same for
+  `fieldbooks-v2` in `diary/sw.js` after changing the shelf.
 - Add photos at 1200-ish px to `assets/plates/NAME.jpg` and a small copy to
   `assets/thumbs/NAME.jpg`; then add both to the notebook `CORE` list. Credit
   must go in `data.js` and in the app's **Photographs & credits** sheet.
