@@ -1,0 +1,25 @@
+{
+  "name": "The Family Field Books",
+  "short_name": "Field Books",
+  "description": "The family shelf: Kerala by road 2026 and The Nilgiri Notebook 2027 — two travel diaries, each with its own theme.",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#151014",
+  "theme_color": "#151014",
+  "categories": ["travel", "lifestyle", "books"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "The shelf", "short_name": "Shelf", "url": "./", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "The Nilgiri Notebook", "short_name": "Nilgiris", "url": "ooty/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

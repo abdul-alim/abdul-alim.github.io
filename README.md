@@ -11,6 +11,22 @@ Munnar, a birthday night on an Alleppey houseboat, then Kochi and home through
 Salem. It is a single-file, installable, offline-capable web app for the phone
 on the road and the desktop at home, built for the four of us.
 
+## The family field books
+
+This is **Volume I — Kerala by road, 2026** of the family travel-diaries shelf.
+The shelf is at [`diary/`](diary/) and so far holds:
+
+| Volume | Trip | Where |
+| --- | --- | --- |
+| I | Kerala by road · 24 Oct–1 Nov 2026 | this app (the site root) |
+| II | The Nilgiri Notebook · 30 Jan–21 Feb 2027 · 23 days | [`diary/ooty/`](diary/ooty/) |
+| III | The next road | a blank cover on the shelf |
+
+Each volume has its own theme, data and service worker. The root `sw.js` now
+ignores `/diary/` requests and only deletes `kerala-` caches, so the books
+cannot overwrite each other offline. The Kerala app's own UI and data are
+unchanged. Start at **`/diary/`** for the shelf. See [`diary/README.md`](diary/README.md).
+
 ## What is in here
 
 | File | Purpose |
@@ -23,6 +39,7 @@ on the road and the desktop at home, built for the four of us.
 | `sw.js` | Service worker. Caches the app, fonts and photographs so it opens with no signal. |
 | `icons/` | Home-screen icons, Android maskable icons and the iOS `apple-touch-icon`. |
 | `favicon.ico`, `apple-touch-icon*.png` | Browser tab and iOS home-screen icons. |
+| `diary/` | The Family Field Books shelf and **Volume II — The Nilgiri Notebook**. Own manifest, worker, fonts and photos. |
 | `_headers` | Netlify only: content types and caching. GitHub Pages ignores it. |
 | `.nojekyll` | GitHub Pages only: serve the files as-is. |
 
@@ -144,8 +161,8 @@ Edit `index.html` (and, if the photographs change, the files in
 `photos/plates/`), then **bump the cache name in `sw.js`**:
 
 ```js
-const CACHE = "kerala-v30";      // -> "kerala-v31"
-const RUNTIME = "kerala-rt-v30"; // -> "kerala-rt-v31"
+const CACHE = "kerala-v31";      // -> "kerala-v32"
+const RUNTIME = "kerala-rt-v31"; // -> "kerala-rt-v32"
 ```
 
 Then re-upload or push. Page loads prefer the network, so edits show up on the

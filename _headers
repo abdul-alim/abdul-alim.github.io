@@ -23,3 +23,17 @@
 
 /photos/plates/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The field books: each notebook has its own service worker and must not be
+# cached at the edge, so a new page or scoped worker lands immediately.
+/diary/sw.js
+  Cache-Control: no-cache
+
+/diary/index.html
+  Cache-Control: no-cache
+
+/diary/ooty/sw.js
+  Cache-Control: no-cache
+
+/diary/ooty/index.html
+  Cache-Control: no-cache

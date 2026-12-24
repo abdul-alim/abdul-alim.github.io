@@ -1,7 +1,7 @@
 /* Kerala by road — offline service worker.
    Bump CACHE when you change index.html or the icons. */
-const CACHE = "kerala-v30";
-const RUNTIME = "kerala-rt-v30";
+const CACHE = "kerala-v31";
+const RUNTIME = "kerala-rt-v31";
 
 const CORE = [
   "./",
@@ -55,7 +55,7 @@ self.addEventListener("activate", (e) => {
   e.waitUntil(
     (async () => {
       const keys = await caches.keys();
-      await Promise.all(keys.filter((k) => k !== CACHE && k !== RUNTIME).map((k) => caches.delete(k)));
+      await Promise.all(keys.filter((k) => k.startsWith("kerala-") && k !== CACHE && k !== RUNTIME).map((k) => caches.delete(k)));
       await self.clients.claim();
     })()
   );
@@ -65,6 +65,11 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+
+  /* The field books live beneath /diary/ with their own workers and caches.
+     Leave every request there to them — including navigations, so a diary
+     page can never be written into this app's cached index.html. */
+  if (url.pathname.startsWith(new URL("diary/", self.registration.scope).pathname)) return;
 
   /* Weather must never come from a cache, so let the browser handle it. */
   if (url.hostname === "api.open-meteo.com") return;
