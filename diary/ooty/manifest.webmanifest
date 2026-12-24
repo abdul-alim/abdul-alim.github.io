@@ -1,7 +1,7 @@
 {
   "name": "The Nilgiri Notebook — Ooty 2027",
   "short_name": "Nilgiri Notebook",
-  "description": "Five winter days in Ooty and Coonoor — the plan, the route and the diary pages, kept on this phone.",
+  "description": "Five winter days around Ooty, Coonoor and Kotagiri — the plan, the route, the field guide and the diary pages, kept on this phone.",
   "lang": "en-IN",
   "dir": "ltr",
   "id": "./",
@@ -21,6 +21,7 @@
   "shortcuts": [
     { "name": "Today’s page", "short_name": "Today", "url": "./?tab=today", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "The route", "short_name": "Route", "url": "./?tab=route", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "The field guide", "short_name": "Field guide", "url": "./?tab=guide", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "The diary", "short_name": "Diary", "url": "./?tab=diary", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "The money", "short_name": "Money", "url": "./?tab=money", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]

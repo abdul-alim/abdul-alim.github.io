@@ -27,19 +27,19 @@ window.OOTY = {
       "id": "II",
       "name": "One day in Ooty",
       "color": "#4E846A",
-      "lead": "One full day around Ooty: Doddabetta before the mist, the Botanical Garden, a lake in the afternoon, and New Year’s Eve at the stay."
+      "lead": "Doddabetta before the mist, the tea museum, the Botanical Garden, then Ooty's rose garden, Thread Garden and the lake at dusk. New Year's Eve at the stay."
     },
     {
       "id": "III",
       "name": "The tea side",
       "color": "#7D9B69",
-      "lead": "Coonoor for the day: Sim’s Park, two great viewpoints and a tea factory. The little blue train, if the tickets happen."
+      "lead": "Coonoor's park and cliff viewpoints in the morning; Kotagiri and the Kodanad edge in the afternoon. A long tea-country loop, with the blue train as its alternative."
     },
     {
       "id": "IV",
-      "name": "Pykara & the pines",
+      "name": "Avalanche & the pines",
       "color": "#A8864A",
-      "lead": "A waterfall, a lake with only a handful of boats and a pine forest on the way home. One slow loop north of Ooty."
+      "lead": "A forest safari through Avalanche's shola, then Pykara's waterfall, lake and pines: the big day of this short book."
     },
     {
       "id": "V",
@@ -283,7 +283,7 @@ window.OOTY = {
       "drive": "local hops",
       "base": "ooty",
       "photo": "lilies",
-      "sub": "Doddabetta before the mist, the Botanical Garden at its quietest, a slow lunch and a lake at dusk. New Year’s Eve belongs to the mountains — and an early table.",
+      "sub": "Doddabetta before the mist, the tea museum, the Botanical Garden, then Ooty's gardens and its lake. New Year's Eve belongs to the mountains — and an early table.",
       "timeline": [
         {
           "time": "07:00",
@@ -294,12 +294,20 @@ window.OOTY = {
           "tip": "Entry was ₹6 per adult when checked in December 2026; under-fives are free. It is 2,637 m up here and cold."
         },
         {
-          "time": "09:30",
+          "time": "09:00",
+          "name": "Tea Museum",
+          "text": "See a leaf become tea, then taste one. Gentle, indoors and short enough for the morning.",
+          "q": "Tea Museum, Ooty",
+          "tag": "Tea",
+          "tip": "Tour timings change; ask at the counter. The museum is on the Doddabetta road, so do it straight after the peak."
+        },
+        {
+          "time": "10:15",
           "name": "Government Botanical Garden",
           "text": "Ferns, glasshouses and old trees. Two slow hours is plenty for little legs.",
           "q": "Government Botanical Garden, Ooty",
           "tag": "Garden",
-          "tip": "Entry was around ₹30–50 for adults and ₹15 for children. Early is calmer; 31 December gets busy after eleven."
+          "tip": "Entry was around ₹30–50 for adults and ₹15 for children. The garden is quietest at opening; even now it is calmer than after lunch."
         },
         {
           "time": "12:30",
@@ -311,19 +319,27 @@ window.OOTY = {
         },
         {
           "time": "14:00",
-          "name": "Tea Museum",
-          "text": "See a leaf become tea, then taste one. Gentle, indoors and short enough for the afternoon.",
-          "q": "Tea Museum, Ooty",
-          "tag": "Tea",
-          "tip": "Tour timings change; ask at the counter. Keep it optional if the children are done."
+          "name": "Rose Garden",
+          "text": "Terraced rose beds on the Elk Hill slope, with the town dropping away behind them. December is not peak rose month; the walk and the view are still the point.",
+          "q": "Rose Garden, Ooty",
+          "tag": "Garden",
+          "tip": "Ticketed at the gate. There are steps between the terraces — go slowly and leave the stroller in the car if you can."
         },
         {
-          "time": "15:30",
+          "time": "15:15",
+          "name": "Thread Garden",
+          "text": "The strange little indoor garden made of thread and wire — flowers stitched by hand. Twenty minutes, and it's close to the lake.",
+          "q": "Thread Garden, Ooty",
+          "tag": "Curiosity",
+          "tip": "Entry is ticketed separately and opening can be short; check at the door."
+        },
+        {
+          "time": "16:15",
           "name": "Ooty Lake Boat House",
           "text": "The lake is prettiest in the late afternoon. Life jackets first; the boat is extra on top of the garden entry.",
           "q": "Ooty Lake Boat House, Ooty",
           "tag": "Lake",
-          "tip": "Boating ran about 9:00–5:30 when checked. Buy tickets before 4:30 and confirm the last boat at the counter."
+          "tip": "Boating ran about 9:00–5:30 when checked. Be at the gate by about 4:15; buy tickets before 4:30 and confirm the last boat at the counter."
         },
         {
           "time": "18:00",
@@ -335,8 +351,8 @@ window.OOTY = {
         }
       ],
       "notes": [
-        "It is New Year’s Eve. Park the car as early as you can and let the town come to you on foot.",
-        "The loop is about 30 km. The garden is quietest at opening; mist usually clears from Doddabetta before 10 am.",
+        "The town loop is about 30 km and almost all of it is short hops. Drop a garden if the children are done; the lake at dusk is the one to keep.",
+        "Mist usually clears from Doddabetta before 10 am. The Botanical Garden is calmest early — even at 10:15 it is better than after lunch.",
         "New Year hotel rates and fixed dinners often come as a package. Ask what is included when you book.",
         "Sunset is around six. The lake and the peak are both morning or late-afternoon places, not midday ones."
       ],
@@ -347,113 +363,137 @@ window.OOTY = {
       "n": 3,
       "date": "2027-01-01",
       "ch": 2,
-      "title": "Coonoor, slowly",
-      "km": 40,
-      "drive": "1 h each way",
+      "title": "Coonoor & Kotagiri",
+      "km": 100,
+      "drive": "the long loop",
       "base": "ooty",
       "photo": "train",
-      "sub": "Twenty kilometres across the ridge to Coonoor: garden paths, two great views, a tea factory and, if the tickets smile, the little blue train.",
+      "sub": "Coonoor's park and cliff viewpoints, then across the tea country to Kotagiri and the Kodanad edge. The blue train is the alternative, not the rule.",
       "timeline": [
         {
-          "time": "08:00",
+          "time": "07:30",
           "name": "Leave Ooty for Coonoor",
-          "text": "About 20 km and an hour, running past Ketti’s tea slopes. Start early; the road gets busy after ten.",
+          "text": "Twenty kilometres down the ghat road, about an hour. Leave early for the light and the parking.",
           "q": "Ooty to Coonoor",
           "tag": "Drive",
-          "tip": "If you’d rather ride the toy train, book 56139 (Ooty 09:15 → Coonoor 10:20) and return on 56137 (14:00 → 15:05). Then do Sim’s Park and skip the two viewpoints."
+          "tip": "Driving gives you the whole loop. If the train is on the wish list, use the one-way plan in the notes."
         },
         {
-          "time": "09:00",
+          "time": "08:15",
           "name": "Sim’s Park",
-          "text": "An old hill garden of tree ferns and roses. A slow walk downhill and back.",
-          "q": "Sim’s Park, Coonoor",
+          "text": "Coonoor's old botanical garden: lawns, a glasshouse and paths that are kind to little legs. An hour is enough.",
+          "q": "Sim's Park, Coonoor",
           "tag": "Garden",
-          "tip": "About 1.5 km from Coonoor station. Opens by 8:30; entry a few rupees. Check the hours on the board."
+          "tip": "Entry is ticketed at the gate. It opens by 8:00 in season; confirm at the gate on 1 January."
+        },
+        {
+          "time": "09:30",
+          "name": "Dolphin’s Nose",
+          "text": "A cliff edge over the Coimbatore plain. The path is short, the drop is real; hold hands and stay inside the rail.",
+          "q": "Dolphin's Nose, Coonoor",
+          "tag": "View",
+          "tip": "Go before 11 for the clearest view. There are no railings all the way; keep the children close."
         },
         {
           "time": "10:30",
-          "name": "Dolphin’s Nose",
-          "text": "A viewpoint at the edge of the ridge, with the plains spread far below. Usually clearer in the morning.",
-          "q": "Dolphin’s Nose, Coonoor",
+          "name": "Lamb’s Rock",
+          "text": "The second cliff view, ten minutes along the same road. The tea estates and the plains open out quickly.",
+          "q": "Lamb's Rock, Coonoor",
           "tag": "View",
-          "tip": "About 12 km from town. The road is narrow in places; park at the marked point and walk the last bit."
+          "tip": "Pick two of the three viewpoints if the kids have had enough; this one and Dolphin's Nose share a road."
         },
         {
           "time": "11:30",
-          "name": "Lamb’s Rock",
-          "text": "A quieter view to the same great valley. The short walk from the car park is uneven; take hands.",
-          "q": "Lamb’s Rock, Coonoor",
-          "tag": "View",
-          "tip": "The last stretch can be slippery after rain. Flip-flops are a bad idea."
-        },
-        {
-          "time": "13:00",
           "name": "Lunch in Coonoor",
-          "text": "A slow lunch in town before the tea. You’ve earned it.",
+          "text": "A proper lunch before the road to Kotagiri. Ask for a table with a window.",
           "q": "Coonoor",
           "tag": "Eat",
-          "tip": "Keep it light. Ask for a table near the window."
+          "tip": "New Year's Day gets busy. Eat early and carry snacks for the drive."
         },
         {
-          "time": "14:30",
-          "name": "A tea factory",
-          "text": "See how green leaves become tea, then take a small tin home.",
-          "q": "Highfield Tea Factory, Coonoor",
+          "time": "12:30",
+          "name": "Kotagiri",
+          "text": "Across the tea hills to Kotagiri: smaller than Ooty or Coonoor, with estate roads climbing out of the town. A short tea stop.",
+          "q": "Kotagiri",
           "tag": "Tea",
-          "tip": "Factory tours are short and close on some weekdays. Confirm the day’s last tour before you drive out."
+          "tip": "Coonoor to Kotagiri is about 25 km, 45–60 minutes. The road is quieter than Ooty's peak-day rush."
         },
         {
-          "time": "16:30",
+          "time": "13:30",
+          "name": "Kodanad View Point",
+          "text": "About 16 km beyond Kotagiri: a wide view over tea estates to the Moyar valley and the hills beyond.",
+          "q": "Kodanad View Point",
+          "tag": "View",
+          "tip": "The last stretch is narrow. Be there by 2:30 for the clearest light and don't wait if the fog comes in."
+        },
+        {
+          "time": "15:00",
+          "name": "Back down to Ooty",
+          "text": "About 30 km, an hour and a quarter. The children can sleep; the driver can't.",
+          "q": "Kotagiri to Ooty",
+          "tag": "Drive",
+          "tip": "If the mist closes in, go while the light is still good. Don't chase a view after dark."
+        },
+        {
+          "time": "16:15",
           "name": "Back in Ooty",
-          "text": "Return over the ridge before dark. Chai, feet up, cards.",
+          "text": "Tea, warm clothes and a slow evening. The car stays parked until the drive home.",
           "q": "Ooty",
           "tag": "Rest",
-          "tip": "If you took the 14:00 toy train back from Coonoor (56137), you are in Ooty by 15:05."
+          "tip": "Today was about 100 km. Fill fuel this evening, before tomorrow's early start."
         }
       ],
       "notes": [
-        "NMR: 56139 Ooty 09:15 → Coonoor 10:20; 56137 Coonoor 14:00 → Ooty 15:05. Daily service — book four seats on IRCTC.",
-        "Sim’s Park is 1.5 km from the station; the viewpoints need a taxi. If you take the train, ask the taxi to wait and keep an eye on the clock for the 14:00.",
-        "Tea factory timings can change. Confirm at the gate before driving out.",
-        "New Year’s Day is busy in Sim’s Park. Get there at opening; the viewpoints are quieter."
+        "This is the long day: about 100 km round. If the children are flagging, keep Sim's Park, Dolphin's Nose and Kodanad; Lamb's Rock is the bonus.",
+        "Train option: NMR 56139 Ooty 09:15 → Coonoor 10:20. Hire a taxi at Coonoor for the cliff viewpoints, then 56137 Coonoor 14:00 → Ooty 15:05. No Kotagiri that way — book four seats on IRCTC.",
+        "Kodanad is the pay-off of the Kotagiri leg. Leave the viewpoints before the afternoon fog, not after it.",
+        "Coonoor and Kotagiri sit a little lower than Ooty, but they are still cool and can be wet. Carry the light raincoat."
       ],
-      "rain": "Skip the viewpoints; Sim’s Park and the tea factory are the wet-day pair. The train runs rain or shine.",
+      "rain": "If the mist closes in at Dolphin's Nose or Kodanad, turn back and give more time to Sim's Park and the tea road. Never wait on a cliff edge for a view.",
       "prompt": "What did the tea smell like today?"
     },
     {
       "n": 4,
       "date": "2027-01-02",
       "ch": 3,
-      "title": "The Pykara day",
-      "km": 70,
-      "drive": "1½ h each way",
+      "title": "Avalanche & the pines",
+      "km": 100,
+      "drive": "the long loop",
       "base": "ooty",
       "photo": "pykara",
-      "sub": "Waterfall, lake, pines: a small loop north of Ooty that earns its whole day by taking it slowly. Leave early; the tour buses sleep later than you.",
+      "sub": "A forest safari first, then Pykara's falls, lake and pines. The biggest of the three high-country days: leave early, hold the plan loosely.",
       "timeline": [
         {
-          "time": "08:00",
-          "name": "Leave for Pykara",
-          "text": "About 22 km from Ooty. Go straight through; the road climbs and twists, so start before the buses.",
-          "q": "Ooty to Pykara",
+          "time": "07:00",
+          "name": "Leave Ooty for Avalanche",
+          "text": "About 28 km through Manjoor and Ithalar, roughly an hour. Go early, before the tour vehicles.",
+          "q": "Avalanche Lake, Ooty",
           "tag": "Drive",
-          "tip": "Narrow roads — drive in daylight and watch the bends. Sunset is around six."
+          "tip": "Narrow, misty bends. Fuel was filled last night; no detours at dawn today."
         },
         {
-          "time": "08:45",
+          "time": "07:50",
+          "name": "Avalanche checkpost & safari",
+          "text": "Private cars stop at the forest checkpost. From there a Forest Department jeep or eco-bus takes you in for about two hours: the shola, a small temple, the lake bank.",
+          "q": "Avalanche Lake, Ooty",
+          "tag": "Safari",
+          "tip": "Tickets at the counter, first come; don't rely on an online booking. Carry original photo ID for all four. The forest can close the safari for weather; Pykara is plan B."
+        },
+        {
+          "time": "10:15",
+          "name": "Drive on to Pykara",
+          "text": "Back up through Ooty and out the other side to Pykara — about 45 km and a little under an hour and a half. The children can nap.",
+          "q": "Avalanche to Pykara",
+          "tag": "Drive",
+          "tip": "Leave the safari without dawdling. If the morning has run late, skip the falls and keep the lake and pines."
+        },
+        {
+          "time": "11:30",
           "name": "Pykara Falls",
           "text": "A short walk to the viewpoint. After December rain the water can run strong; stay behind the rail.",
           "q": "Pykara Falls",
           "tag": "Fall",
           "tip": "Wear shoes that grip, not flip-flops. Check the viewpoint is open."
-        },
-        {
-          "time": "10:00",
-          "name": "Pykara Lake",
-          "text": "The lake opens at ten. Petrol boats are gone and only a few electric boats remain, so treat a boat ride as a bonus.",
-          "q": "Pykara Lake",
-          "tag": "Lake",
-          "tip": "Court changes in late 2026 cut the hours and the boats. Check at the gate; if boats are off, the shore is still lovely."
         },
         {
           "time": "12:30",
@@ -464,20 +504,20 @@ window.OOTY = {
           "tip": "Pack the food and water in the morning. Keep it simple."
         },
         {
-          "time": "14:00",
-          "name": "Pine forest",
-          "text": "A stand of tall pines on the way back. Walk a little, take the photo, leave the cones where they are.",
-          "q": "Pine Forest, Ooty",
-          "tag": "Forest",
-          "tip": "Paths are uneven after rain. Keep the kids close on the road."
+          "time": "13:30",
+          "name": "Pykara Lake",
+          "text": "The lake is open until four. Petrol boats are gone and only a few electric boats remain: treat a ride as a bonus.",
+          "q": "Pykara Lake",
+          "tag": "Lake",
+          "tip": "Court changes in late 2026 cut the hours and the boats. Check at the gate; if boats are off, the shore is still lovely."
         },
         {
           "time": "15:00",
-          "name": "Ninth Mile viewpoint",
-          "text": "The old shooting-point bend on the Ooty–Pykara road, if the light is still clear.",
-          "q": "Ninth Mile, Ooty",
-          "tag": "View",
-          "tip": "A quick photo stop, not a long walk. The road has no real car park; pull in safely or skip it."
+          "name": "Pine forest & Ninth Mile",
+          "text": "The pines first, then the old shooting-point bend on the way back. Two short stops — one last look before the drive home.",
+          "q": "Pine Forest, Ooty",
+          "tag": "Forest",
+          "tip": "Paths are uneven after rain. If the day is late, keep the pines and skip the photo stop."
         },
         {
           "time": "16:30",
@@ -489,13 +529,13 @@ window.OOTY = {
         }
       ],
       "notes": [
-        "Boats are limited: a handful of electric boats, and the lake closes at 16:00. Don’t promise the children a boat; the walk is the point.",
-        "Pykara is a half-day loop. Leave before eight and you’ll be home for late tea.",
-        "Carry food and water. The good tables on this road fill fast.",
-        "This loop adds about 70 km. Fill fuel tonight."
+        "Avalanche needs the forest counter: tickets are first come, not online, and everyone needs photo ID. Be at the checkpost by eight.",
+        "The safari takes about two hours. If it runs late, skip Pykara Falls and keep the lake and pine forest.",
+        "From Avalanche back through Ooty to Pykara is about 45 km; today's whole loop is about 100 km. Fill fuel tonight for the drive home.",
+        "Boats at Pykara are limited and the lake closes at 16:00. Don't promise the children a boat; the walk is the point."
       ],
-      "rain": "Mist and rain make the falls dramatic, but the lake may not run boats. Still worth it for the drive.",
-      "prompt": "Where did the mist go?"
+      "rain": "The forest safari may close in heavy weather. If Avalanche says no, go straight on to Pykara — the falls and the pines still make the day.",
+      "prompt": "What did the forest sound like?"
     },
     {
       "n": 5,
@@ -578,7 +618,7 @@ window.OOTY = {
       },
       {
         "name": "Fuel",
-        "sub": "about 1,200 km with local running",
+        "sub": "about 1,300 km with local running",
         "amount": 11000,
         "color": "#5D7F96"
       },
@@ -595,8 +635,8 @@ window.OOTY = {
         "color": "#A8864A"
       },
       {
-        "name": "Entries, boats & train",
-        "sub": "garden gates, a boat and four train seats if lucky",
+        "name": "Entries, safari & train",
+        "sub": "garden gates, an Avalanche seat, boats and a train ticket if lucky",
         "amount": 4000,
         "color": "#4E846A"
       },
@@ -756,5 +796,99 @@ window.OOTY = {
         }
       ]
     }
-  ]
+  ],
+  "guide": {
+    "eyebrow": "The field guide",
+    "title": "The wider Nilgiris.",
+    "lede": "Five days can hold one good loop, not a whole plateau. These are the places we left out — the sixth-day list — and the photographs that make the case for coming back.",
+    "bigTitle": "The sixth day",
+    "bigNote": "Two places that deserve their own morning.",
+    "big": [
+      {
+        "photo": "elephant",
+        "kicker": "The one we'd add first",
+        "title": "Mudumalai",
+        "meta": "≈67 km · a full day",
+        "text": "Theppakadu's safari gate is two hours down the Gudalur road. An early forest jeep or bus, the forest itself, and the long climb home: that is a whole day. Choose this over Avalanche & Pykara if you would rather see elephants than waterfalls.",
+        "tip": "Carry original photo ID for all four. Seats are first come — be at the gate early, and keep a warm layer for dawn."
+      },
+      {
+        "photo": "needle",
+        "kicker": "The view from the highway",
+        "title": "Needle Rock & Gudalur",
+        "meta": "≈40 km · half a day",
+        "text": "A pointed rock standing over the Gudalur valley, eight kilometres short of the town. Stop on the way to Mudumalai, or pair it with a tea-estate lunch. The final stretch to the edge is a short, uneven walk — better for older legs than the toddler.",
+        "tip": "Best in clear morning light on NH 181. If the valley is in fog, skip it; the drive is the show."
+      }
+    ],
+    "moreTitle": "Around the loop",
+    "moreNote": "Notes and pictures from the five days we actually have.",
+    "more": [
+      {
+        "photo": "kotagiri",
+        "kicker": "On this trip · Day 3",
+        "title": "Kotagiri & Kodanad",
+        "meta": "30 km from Ooty · tea town",
+        "text": "We cross Coonoor for the park and the cliff views, then climb through the tea estates to Kotagiri and push on to the Kodanad edge. Smaller crowds, wider views, and a road that feels like the hills again.",
+        "tip": "Kodanad is 16 km beyond Kotagiri. Clear mornings are best; the last stretch is narrow."
+      },
+      {
+        "photo": "waterfall",
+        "kicker": "Not on this loop",
+        "title": "Catherine Falls & the sholas",
+        "meta": "A half-day from Kotagiri",
+        "text": "We pass Kotagiri but not the falls. The viewpoint is a short walk from the road; the last path to the water is steep, slick and not for a toddler. Longwood Shola, the old montane forest above the town, needs a forest permit and a slow morning.",
+        "tip": "The falls are best after rain; the path is worst after rain. Take the view, not the descent."
+      },
+      {
+        "photo": "tea",
+        "kicker": "Seen from every road",
+        "title": "The tea hills",
+        "meta": "Ooty · Coonoor · Kotagiri",
+        "text": "Tea is the whole plateau in one crop: clipped green rows, women with leaf baskets and small factories breathing steam. We pass it all week, from the Doddabetta road to the Kotagiri loop.",
+        "tip": "Ask before photographing people at work. A tea museum or factory stop is a gentle way in."
+      }
+    ],
+    "smallTitle": "Small things",
+    "smallNote": "A closer look at the gardens and the roadside.",
+    "smalls": [
+      {
+        "photo": "lilypads",
+        "title": "The lily pond",
+        "place": "Botanical Garden, Ooty"
+      },
+      {
+        "photo": "wetleaves",
+        "title": "Rain on the leaves",
+        "place": "Ooty"
+      },
+      {
+        "photo": "succulent",
+        "title": "Aeonium",
+        "place": "Botanical Garden, Ooty"
+      },
+      {
+        "photo": "groundcover",
+        "title": "Ground cover",
+        "place": "Ooty"
+      },
+      {
+        "photo": "flowers",
+        "title": "Bidens, Love Dale",
+        "place": "Ooty"
+      },
+      {
+        "photo": "rhodo",
+        "title": "Rhododendron in the mist",
+        "place": "Doddabetta"
+      }
+    ],
+    "family": {
+      "photo": "family1",
+      "kicker": "The four of us",
+      "title": "Same four, another road.",
+      "text": "The people who make the notebook worth keeping. The pictures are ours; the hills just stood there."
+    },
+    "end": "Five days cover the loop. The rest of the plateau can wait for the next volume."
+  }
 };

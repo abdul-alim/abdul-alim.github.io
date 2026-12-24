@@ -14,7 +14,7 @@
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
   const DAYS = DATA.meta.days;
-  const TABS = ["today", "route", "diary", "money"];
+  const TABS = ["today", "route", "guide", "diary", "money"];
   const STORE = "ooty-trip-2027-app-v2";
 
   const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -151,7 +151,7 @@
       if (b.dataset.tab === tab) b.setAttribute("aria-current", "page");
       else b.removeAttribute("aria-current");
     });
-    const titles = { today: "Today", route: "Route", diary: "Diary", money: "Money" };
+    const titles = { today: "Today", route: "Route", guide: "Field guide", diary: "Diary", money: "Money" };
     document.title = `${titles[tab]} · The Nilgiri Notebook`;
   }
 
@@ -369,7 +369,9 @@
     const trips = [
       { d: "M366 312 C333 295 303 280 283 251", x: 283, y: 251, lx: 269, ly: 246, an: "end", t: "Pykara" },
       { d: "M366 312 C379 303 391 296 405 286", x: 405, y: 286, lx: 419, ly: 278, an: "start", t: "Doddabetta" },
-      { d: "M366 312 C405 335 429 387 454 402", x: 454, y: 402, lx: 468, ly: 435, an: "start", t: "Coonoor" }
+      { d: "M366 312 C405 335 429 387 454 402", x: 454, y: 402, lx: 468, ly: 435, an: "start", t: "Coonoor" },
+      { d: "M454 402 C470 380 488 357 510 345", x: 510, y: 345, lx: 521, ly: 338, an: "start", t: "Kotagiri" },
+      { d: "M366 312 C337 337 311 351 292 361", x: 292, y: 361, lx: 279, ly: 394, an: "end", t: "Avalanche" }
     ];
     const stops = [
       { x: 787, y: 510, lx: 787, ly: 543, an: "middle", t: "Potheri", c: DATA.chapters[4].color },
@@ -383,7 +385,7 @@
     const stopLabels = stops.map((s) => `<text x="${s.lx}" y="${s.ly}" class="map-label" text-anchor="${s.an}">${s.t}</text>`).join("");
     return `<svg class="map-svg" viewBox="0 0 860 560" role="img" aria-labelledby="map-title map-desc">
       <title id="map-title">A sketch map of five days in the Nilgiris</title>
-      <desc id="map-desc">Road stops at Potheri, Salem and Ooty, with dotted day trips to Pykara, Doddabetta and Coonoor. Ooty is the base for four nights. Schematic, not to scale.</desc>
+      <desc id="map-desc">Road stops at Potheri, Salem and Ooty, with dotted day trips to Pykara, Doddabetta, Coonoor, Kotagiri and Avalanche. Ooty is the base for four nights. Schematic, not to scale.</desc>
       <defs><pattern id="ootyDots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.05" fill="var(--line)" opacity=".7"/></pattern></defs>
       <rect width="860" height="560" fill="var(--bg-2)"/>
       <rect width="860" height="560" fill="url(#ootyDots)"/>
@@ -402,8 +404,8 @@
   function elevationSvg() {
     const pts = [
       [45, 40, "Potheri", "start"], [155, 278, "Salem", "middle"], [260, 330, "", "middle"],
-      [385, 2240, "Ooty", "middle"], [495, 1850, "Coonoor", "middle"], [600, 2240, "Ooty", "middle"],
-      [715, 330, "", "middle"], [830, 278, "Salem", "middle"], [920, 40, "Potheri", "end"]
+      [385, 2240, "Ooty", "middle"], [495, 1850, "Coonoor", "middle"], [600, 1793, "Kotagiri", "middle"],
+      [705, 2240, "Ooty", "middle"], [795, 330, "", "middle"], [870, 278, "Salem", "middle"], [940, 40, "Potheri", "end"]
     ];
     const top = 52, bottom = 195;
     const y = (alt) => bottom - (alt / 2300) * (bottom - top);
@@ -424,7 +426,7 @@
     const grid = [0, 1000, 2000].map((a) => `<line class="elev-grid" x1="38" x2="950" y1="${y(a)}" y2="${y(a)}"/><text class="elev-axis" x="2" y="${y(a) + 3}">${a === 0 ? "0" : num(a) + " m"}</text>`).join("");
     const labels = pts.map((p, i) => p[2] ? `<circle class="elev-dot" cx="${p[0]}" cy="${xy[i][1]}" r="${p[1] > 2000 ? 4 : 3}"/><text class="elev-label" x="${p[0]}" y="226" text-anchor="${p[3]}">${p[2]}</text><text class="elev-alt" x="${p[0]}" y="242" text-anchor="${p[3]}">${p[1] ? num(p[1]) + " m" : ""}</text>` : "").join("");
     return `<svg class="elev-svg" viewBox="0 0 960 252" role="img" aria-labelledby="elev-title elev-desc">
-      <title id="elev-title">Elevation profile of the five days</title><desc id="elev-desc">From 40 metres at Potheri up to 2,240 metres at Ooty, one day down in Coonoor, and the long road home.</desc>
+      <title id="elev-title">Elevation profile of the five days</title><desc id="elev-desc">From 40 metres at Potheri up to 2,240 metres at Ooty, the Coonoor and Kotagiri loop, and the long road home.</desc>
       ${grid}
       <path class="elev-area" d="${area}"/>
       <path class="elev-line" d="${line}"/>
@@ -460,7 +462,7 @@
         <header class="page-head">
           <p class="eyebrow">The route · ${DAYS} days, ${DATA.meta.nights} nights</p>
           <h1>Two long roads, three slow days.</h1>
-          <p class="lede">The long road up, three days in the high country, and the same road home. The line is a sketch and not to scale; the numbers are a plan, not a promise. The 36 hairpins from Mettupalayam are a daylight job, never an evening one.</p>
+          <p class="lede">The long road up, three days in the high country — Ooty’s gardens, the Coonoor–Kotagiri loop and a morning at Avalanche — then the same road home. The line is a sketch and not to scale; the numbers are a plan, not a promise. The 36 hairpins from Mettupalayam are a daylight job, never an evening one.</p>
         </header>
         <div class="route-top">
           <div class="map-card">
@@ -563,6 +565,100 @@
       <div class="reading-list">${entries.map((d, i) => `<article class="reading-entry"><p class="re-day">Day ${pad(d.n)} · ${fmtDate(d.date, true)}</p><h3>${esc(d.title)}</h3><p class="re-text">${esc(entryText(d.n))}</p><hr class="sheet-rule"><div class="sheet-actions"><button type="button" class="btn btn-quiet" data-act="open-diary-day" data-day="${d.n}">Open this day ${ARROW}</button><span style="font-family:var(--font-mono);font-size:9.5px;color:var(--muted);align-self:center">${d.n === entries[entries.length - 1].n ? "" : "·"}</span></div></article>`).join("")}</div></div>`;
   }
 
+  /* ---------- Field guide ---------- */
+
+  function viewGuide() {
+    const g = DATA.guide;
+    const ph = (key) => DATA.photos[key] || {};
+    const caption = (key) => {
+      const p = DATA.photos[key] || {};
+      return `<figcaption><span>${esc(p.label || key)}</span><span>${sourceHtml(p)}</span></figcaption>`;
+    };
+    const guideFeature = (item, i) => `<article class="guide-feature">
+      <figure class="guide-figure">
+        <div class="guide-frame"><img src="assets/plates/${esc(item.photo)}.jpg" alt="${esc(ph(item.photo).alt)}" loading="lazy" decoding="async"></div>
+        ${caption(item.photo)}
+      </figure>
+      <div class="guide-copy">
+        <p class="guide-kicker"><span class="guide-no">${pad(i + 1)}</span>${esc(item.kicker)}</p>
+        <h3>${esc(item.title)}</h3>
+        <p class="guide-meta">${esc(item.meta)}</p>
+        <p class="guide-text">${esc(item.text)}</p>
+        <p class="guide-tip"><b>Field note</b><span>${esc(item.tip)}</span></p>
+      </div>
+    </article>`;
+    const guideMore = (item, i) => `<article class="guide-more-card">
+      <figure class="guide-figure">
+        <div class="guide-frame"><img src="assets/plates/${esc(item.photo)}.jpg" alt="${esc(ph(item.photo).alt)}" loading="lazy" decoding="async"></div>
+        ${caption(item.photo)}
+      </figure>
+      <div class="guide-copy">
+        <p class="guide-kicker">${esc(item.kicker)}</p>
+        <h3>${esc(item.title)}</h3>
+        <p class="guide-meta">${esc(item.meta)}</p>
+        <p class="guide-text">${esc(item.text)}</p>
+        <p class="guide-tip"><b>Field note</b><span>${esc(item.tip)}</span></p>
+      </div>
+    </article>`;
+    const tiles = g.smalls.map((s) => {
+      const p = DATA.photos[s.photo] || {};
+      return `<figure class="guide-tile">
+        <div class="guide-tile-frame"><img src="assets/plates/${esc(s.photo)}.jpg" alt="${esc(p.alt)}" loading="lazy" decoding="async"></div>
+        <figcaption><span class="guide-tile-title">${esc(s.title)}</span><span class="guide-tile-place">${esc(s.place)}</span><span class="guide-tile-credit">${sourceHtml(p)}</span></figcaption>
+      </figure>`;
+    }).join("");
+    const fam = g.family;
+    const fp = DATA.photos[fam.photo] || {};
+    return `<div class="view guide-view">
+      <div class="shell">
+        <header class="page-head">
+          <p class="eyebrow">${esc(g.eyebrow)}</p>
+          <h1>${esc(g.title)}</h1>
+          <p class="lede">${esc(g.lede)}</p>
+        </header>
+        <section class="guide-section" aria-labelledby="guide-big-title">
+          <div class="guide-sec-head">
+            <h2 id="guide-big-title">${esc(g.bigTitle)}</h2>
+            <p>${esc(g.bigNote)}</p>
+          </div>
+          <div class="guide-big-grid">${g.big.map(guideFeature).join("")}</div>
+        </section>
+        <section class="guide-section" aria-labelledby="guide-more-title">
+          <div class="guide-sec-head">
+            <h2 id="guide-more-title">${esc(g.moreTitle)}</h2>
+            <p>${esc(g.moreNote)}</p>
+          </div>
+          <div class="guide-more-grid">${g.more.map(guideMore).join("")}</div>
+        </section>
+        <section class="guide-section" aria-labelledby="guide-small-title">
+          <div class="guide-sec-head">
+            <h2 id="guide-small-title">${esc(g.smallTitle)}</h2>
+            <p>${esc(g.smallNote)}</p>
+          </div>
+          <div class="guide-smalls">${tiles}</div>
+        </section>
+        <section class="guide-family" aria-labelledby="guide-family-title">
+          <figure class="guide-family-figure">
+            <img src="assets/plates/${esc(fam.photo)}.jpg" alt="${esc(fp.alt)}" loading="lazy" decoding="async">
+          </figure>
+          <div class="guide-family-copy">
+            <p class="eyebrow no-rule">${esc(fam.kicker)}</p>
+            <h2 id="guide-family-title">${esc(fam.title)}</h2>
+            <p>${esc(fam.text)}</p>
+            <p class="guide-family-credit">${esc(fp.credit || "Family photograph")}</p>
+          </div>
+        </section>
+        <footer class="guide-end">
+          <p>${esc(g.end)}</p>
+          <div class="guide-end-actions">
+            <a class="btn btn-solid" href="?tab=route" data-tab="route">The five days ${ARROW}</a>
+            <button type="button" class="btn btn-quiet" data-tab="diary">Open the diary</button>
+          </div>
+        </footer>
+      </div>
+    </div>`;
+  }
+
   /* ---------- Money & prep ---------- */
 
   function prepStats() {
@@ -654,6 +750,7 @@
     let html = "";
     if (tab === "today") html = viewToday();
     else if (tab === "route") html = viewRoute();
+    else if (tab === "guide") html = viewGuide();
     else if (tab === "diary") html = viewDiary();
     else html = viewMoney();
     main.innerHTML = html;

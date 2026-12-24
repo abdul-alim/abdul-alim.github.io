@@ -35,7 +35,7 @@ A five-day family diary and plan for New Year in the Nilgiri hills:
 The plan is a planning estimate, not a set of bookings. Opening hours and fares
 were checked in **December 2026**; confirm again before you go.
 
-### The four tabs
+### The five tabs
 
 - **Today** — one editorial page per day: a photograph, the title, the drive,
   the night's base, the plan as a timeline, small field notes, and a next-stop
@@ -44,6 +44,10 @@ were checked in **December 2026**; confirm again before you go.
 - **Route** — a hand-drawn schematic map, the chapter list, an elevation profile
   from 40 m to 2,240 m, and all 5 days as a day-by-day ledger. It also has the
   road notes.
+- **Field guide** — the sixth-day list: the major Nilgiri places that do not fit
+  into five days (Mudumalai, Needle Rock and Gudalur, Kotagiri and Kodanad,
+  Catherine Falls, the tea hills) plus the small garden details and the family
+  photograph — 12 photographs that were waiting outside the five-day plan.
 - **Diary** — one blank page per day, 5 of them. Writing is saved on this phone
   (`localStorage`), never uploaded. Filter by chapter, or open **Read the written
   pages** for a clean reading view of everything filled in so far.
@@ -103,8 +107,8 @@ notebook is marked `noindex, nofollow`; it is a private family book.
 | `diary/ooty/data.js` | **All content and all planning data** — days, stops, photos, bases, money, prep lists |
 | `diary/ooty/ooty.css` | Notebook theme and layout |
 | `diary/ooty/app.js` | Renderer, state, diary, sheets, map and chart drawing |
-| `diary/ooty/sw.js` | Notebook worker, cache `nilgiri-v4`; only deletes `nilgiri-` caches |
-| `diary/ooty/manifest.webmanifest` | "The Nilgiri Notebook" PWA with Today/Route/Diary/Money shortcuts |
+| `diary/ooty/sw.js` | Notebook worker, cache `nilgiri-v6`; only deletes `nilgiri-` caches |
+| `diary/ooty/manifest.webmanifest` | "The Nilgiri Notebook" PWA with Today/Route/Field guide/Diary/Money shortcuts |
 | `diary/ooty/assets/fonts/` | Newsreader (upright + italic), IBM Plex Sans, IBM Plex Mono; OFL licence files |
 | `diary/ooty/assets/plates/` | 17 graded 1200-ish px photographs |
 | `diary/ooty/assets/thumbs/` | Small copies for quick lists |
@@ -113,10 +117,10 @@ notebook is marked `noindex, nofollow`; it is a private family book.
 
 ### Data notes
 
-- 5 days, 4 nights. Driving total **1,190 km** (fuel is budgeted for 1,200 km
+- 5 days, 4 nights. Driving total **1,280 km** (fuel is budgeted for 1,300 km
   with local running).
 - 5 chapters: I Up the ghat (day 1), II One day in Ooty (2), III The tea side
-  (3), IV Pykara & the pines (4), V The road home (5).
+  (3), IV Avalanche & the pines (4), V The road home (5).
 - One base: Ooty (4 nights), then home at Potheri on 3 Jan. The Ooty shortlist
   is unbooked options, not reservations. Room request: heater, 24-hour hot
   water, parking and a family room. New Year week is peak season.
@@ -134,9 +138,10 @@ notebook is marked `noindex, nofollow`; it is a private family book.
 - All day text, stops, timings, photo credits and budgets live in
   `diary/ooty/data.js`. Day objects have: `n, date, ch, title, km, drive, base,
   photo, sub, timeline[(time,name,text,q,tag,tip)], notes[], rain, prompt`.
-  Photos are looked up by key.
+  Photos are looked up by key. The **Field guide** tab reads the top-level
+  `guide` (big, more, smalls, family, end), all pointing at the same photo keys.
 - After changing anything in `diary/ooty/`, bump `CACHE` in
-  `diary/ooty/sw.js` from `nilgiri-v4` to the next number. Do the same for
+  `diary/ooty/sw.js` from `nilgiri-v6` to the next number. Do the same for
   `fieldbooks-v2` in `diary/sw.js` after changing the shelf.
 - Add photos at 1200-ish px to `assets/plates/NAME.jpg` and a small copy to
   `assets/thumbs/NAME.jpg`; then add both to the notebook `CORE` list. Credit
