@@ -1,7 +1,7 @@
 /* The Family Field Books — the shelf's own offline copy.
    Its scope is /diary/ only. It never touches the Ooty notebook, which has
    its own worker under /diary/ooty/, and it only removes "fieldbooks-" caches. */
-const CACHE = "fieldbooks-v2";
+const CACHE = "fieldbooks-v3";
 const CORE = [
   "./",
   "./index.html",
@@ -19,8 +19,8 @@ const CORE = [
   "ooty/assets/fonts/plex-sans.woff2",
   "ooty/assets/fonts/plex-mono.woff2",
   "ooty/assets/fonts/plex-mono-500.woff2",
-  "../fonts/gloock-latin.woff2",
-  "../photos/plates/05.jpg",
+  "../kerala/fonts/gloock-latin.woff2",
+  "../kerala/photos/plates/05.jpg",
   "ooty/assets/plates/train.jpg"
 ];
 const SCOPE = new URL(self.registration.scope).pathname;

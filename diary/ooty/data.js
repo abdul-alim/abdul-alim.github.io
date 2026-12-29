@@ -1,5 +1,5 @@
 /* The Nilgiri Notebook — five days in the hills, 30 Dec 2026–3 Jan 2027.
-   A planning estimate, not a set of confirmed bookings.
+   A planning estimate; the Sun Bright Inn homestay is booked, everything else is to confirm.
    Opening times and fares were checked in December 2026: confirm before you go. */
 
 window.OOTY = {
@@ -54,13 +54,14 @@ window.OOTY = {
       "alt": "2,240 m",
       "range": "8–20°C",
       "climate": "Cold mornings, bright middays, mist after dark. Layers every day.",
-      "nights": "4 nights, one bed",
+      "nights": "4 nights · booked",
       "shortlist": [
-        "Delightz Inn Resorts",
-        "Mountain Retreat — A Hill Country Resort",
-        "Sterling Ooty Fern Hill"
+        "Gori Shola Road, Charring Cross, Ooty 643001"
       ],
-      "stayNote": "Book before December: New Year week is peak season. Ask for a heater, 24-hour hot water, parking and a separate bed for each child."
+      "stayNote": "Our homestay for all four nights — Gori Shola Road, Charring Cross, about 2 km from the centre. Confirm the heater, hot water and parking before 30 December.",
+      "stayName": "Sun Bright Inn",
+      "stayAddress": "Gori Shola Road, Charring Cross, Ooty 643001",
+      "stayUrl": "https://maps.app.goo.gl/jaESpHudEFZwDnGz7"
     },
     "home": {
       "name": "Home, Potheri",
@@ -250,11 +251,11 @@ window.OOTY = {
         },
         {
           "time": "15:15",
-          "name": "Ooty: check in",
-          "text": "Drop the bags, find the heater, add a jumper. Nothing is planned for the first hour.",
-          "q": "Ooty",
+          "name": "Ooty: check in at Sun Bright Inn",
+          "text": "Turn off the ghat road and land at Sun Bright Inn on Gori Shola Road. Drop the bags, find the heater, add a jumper. Nothing is planned for the first hour.",
+          "q": "Sun Bright Inn, Gori Shola Road, Ooty",
           "tag": "Rest",
-          "tip": "At 2,240 m the evening is cold. Ask for a room heater and a hot-water flask before dinner."
+          "tip": "At 2,240 m the evening is cold. Ask for a room heater and a hot-water flask before dinner. The homestay is about 2 km from Charring Cross."
         },
         {
           "time": "17:00",
@@ -612,7 +613,7 @@ window.OOTY = {
     "items": [
       {
         "name": "Stays",
-        "sub": "4 nights · a New Year allowance, not a quote",
+        "sub": "4 nights at Sun Bright Inn — an allowance for the room",
         "amount": 32000,
         "color": "#B05E43"
       },
@@ -649,29 +650,29 @@ window.OOTY = {
     ],
     "stays": [
       {
-        "name": "Ooty",
+        "name": "Sun Bright Inn",
         "when": "30 Dec–3 Jan",
         "nights": 4,
         "amount": 32000
       }
     ],
-    "note": "Rough numbers to plan by, in rupees for the whole family. Stays are an allowance of about ₹8,000 a night over New Year — the peak week will move it. Nothing is booked yet. The buffer is part of the plan, not a failure."
+    "note": "Rough numbers to plan by, in rupees for the whole family. Sun Bright Inn is booked for all four nights; the ₹32,000 is still only an allowance for the room. Everything else is an estimate too. The buffer is part of the plan, not a failure."
   },
   "lists": [
     {
       "id": "book",
-      "name": "Book the beds",
-      "lead": "Before everything else. Ask direct and get the written rate.",
+      "name": "The stay — booked",
+      "lead": "Sun Bright Inn, Gori Shola Road, Charring Cross. Four nights, 30 December–3 January.",
       "items": [
         {
           "id": "b1",
-          "t": "Ooty, 30 Dec–3 Jan",
-          "d": "4 nights — Delightz Inn, Mountain Retreat or Sterling Fern Hill. New Year week: book the room and get the rate in writing."
+          "t": "Sun Bright Inn — booked",
+          "d": "4 nights, 30 Dec–3 Jan · Gori Shola Road, Charring Cross, Ooty 643001. Open the stay from the Ooty “The bed” card for directions."
         },
         {
           "id": "b2",
           "t": "Ask for: heater, hot water, parking, family room",
-          "d": "At the Ooty stay. Ask about a New Year’s Eve dinner and an extra bed."
+          "d": "At Sun Bright Inn. Call ahead and confirm a heater, hot water, parking and a family room — and ask about New Year’s Eve dinner."
         },
         {
           "id": "b3",

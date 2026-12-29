@@ -9,16 +9,15 @@ app with its own palette, type, data and offline cache.
 
 | Volume | Trip | Where |
 | --- | --- | --- |
-| I | Kerala by road · 24 Oct–1 Nov 2026 · 9 days | the app at the site root — [`../`](../) |
+| I | Kerala by road · 24 Oct–1 Nov 2026 · 9 days | [`../kerala/`](../kerala/) |
 | II | The Nilgiri Notebook · 30 Dec 2026–3 Jan 2027 · 5 days | [`ooty/`](ooty/) |
 | III | The next road | still a blank cover, kept here |
 
-The root Kerala app is deliberately unchanged in its UI, data and app code.
-The only shared-site changes are a small guard in the root `sw.js` (bumped
-`kerala-v31`), matching no-cache entries in `_headers`, and the new section
-in the root README. Requests under `/diary/` are ignored by the Kerala worker,
-and its cache cleanup only deletes `kerala-` caches. That keeps the three
-books' offline copies from overwriting each other.
+The site root now forwards to this shelf. Volume I lives at [`../kerala/`](../kerala/)
+and is unchanged in UI, data and app code; it has its own worker and cache
+(`kerala-app-v32`). The root gateway worker only serves the doorway page and leaves
+`/diary/` and `/kerala/` to their own workers. Each worker keeps to its own cache
+prefix, so the three books' offline copies cannot overwrite each other.
 
 ---
 
@@ -29,11 +28,11 @@ books' offline copies from overwriting each other.
 A five-day family diary and plan for New Year in the Nilgiri hills:
 **Wednesday 30 December 2026 to Sunday 3 January 2027** (4 nights, all in Ooty).
 
-- **Ooty** — 4 nights, 30 Dec–3 Jan: one base for New Year, with three whole days to explore from it
+- **Ooty** — 4 nights, 30 Dec–3 Jan at **Sun Bright Inn**, Gori Shola Road, Charring Cross: one base for New Year, with three whole days to explore from it
 - **Home** — Potheri, 3 Jan
 
-The plan is a planning estimate, not a set of bookings. Opening hours and fares
-were checked in **December 2026**; confirm again before you go.
+The stay is booked. Everything else is a planning estimate — opening hours and
+fares were checked in **December 2026**; confirm again before you go.
 
 ### The five tabs
 
@@ -52,7 +51,7 @@ were checked in **December 2026**; confirm again before you go.
   (`localStorage`), never uploaded. Filter by chapter, or open **Read the written
   pages** for a clean reading view of everything filled in so far.
 - **Money** — rough total ₹64,500 for the four of us, where the nights fall,
-  the Ooty shortlist, and the 22 Before-we-go ticks.
+  the Sun Bright Inn stay, and the 22 Before-we-go ticks.
 
 There is a day/night appearance switch in the masthead. It starts from the
 phone's preference and remembers a choice in `localStorage["ooty-theme"]`. In
@@ -101,13 +100,13 @@ notebook is marked `noindex, nofollow`; it is a private family book.
 | `diary/shelf.css` | Shelf theme: deep plum, brass and book covers |
 | `diary/shelf.js` | Registers the shelf worker and updates older site workers |
 | `diary/manifest.webmanifest` | Shelf PWA: "The Family Field Books" |
-| `diary/sw.js` | Shelf worker, cache `fieldbooks-v2`; ignores `ooty/` |
+| `diary/sw.js` | Shelf worker, cache `fieldbooks-v3`; ignores `ooty/` |
 | `diary/icons/` | Shelf home-screen icons (three books on a shelf) |
 | `diary/ooty/index.html` | The Nilgiri Notebook shell, theme script, navigation, dialogs |
 | `diary/ooty/data.js` | **All content and all planning data** — days, stops, photos, bases, money, prep lists |
 | `diary/ooty/ooty.css` | Notebook theme and layout |
 | `diary/ooty/app.js` | Renderer, state, diary, sheets, map and chart drawing |
-| `diary/ooty/sw.js` | Notebook worker, cache `nilgiri-v6`; only deletes `nilgiri-` caches |
+| `diary/ooty/sw.js` | Notebook worker, cache `nilgiri-v7`; only deletes `nilgiri-` caches |
 | `diary/ooty/manifest.webmanifest` | "The Nilgiri Notebook" PWA with Today/Route/Field guide/Diary/Money shortcuts |
 | `diary/ooty/assets/fonts/` | Newsreader (upright + italic), IBM Plex Sans, IBM Plex Mono; OFL licence files |
 | `diary/ooty/assets/plates/` | 17 graded 1200-ish px photographs |
@@ -121,9 +120,9 @@ notebook is marked `noindex, nofollow`; it is a private family book.
   with local running).
 - 5 chapters: I Up the ghat (day 1), II One day in Ooty (2), III The tea side
   (3), IV Avalanche & the pines (4), V The road home (5).
-- One base: Ooty (4 nights), then home at Potheri on 3 Jan. The Ooty shortlist
-  is unbooked options, not reservations. Room request: heater, 24-hour hot
-  water, parking and a family room. New Year week is peak season.
+- One base: Sun Bright Inn, Gori Shola Road, Charring Cross, Ooty (4 nights),
+  then home at Potheri on 3 Jan. The homestay is booked. Before driving, confirm
+  the heater, hot water, parking and a family room; New Year week is peak season.
 - Budget: Stays ₹32,000 · Fuel ₹11,000 · Tolls & parking ₹2,500 · Food ₹10,000
   · Entries, boats & train ₹4,000 · Buffer ₹5,000 · **Total ₹64,500**.
 - Key plan facts to re-check before travel: the Nilgiri Mountain Railway
@@ -141,13 +140,16 @@ notebook is marked `noindex, nofollow`; it is a private family book.
   Photos are looked up by key. The **Field guide** tab reads the top-level
   `guide` (big, more, smalls, family, end), all pointing at the same photo keys.
 - After changing anything in `diary/ooty/`, bump `CACHE` in
-  `diary/ooty/sw.js` from `nilgiri-v6` to the next number. Do the same for
-  `fieldbooks-v2` in `diary/sw.js` after changing the shelf.
+  `diary/ooty/sw.js` from `nilgiri-v7` to the next number. Do the same for
+  `fieldbooks-v3` in `diary/sw.js` after changing the shelf. The root doorway
+  uses `kerala-gateway-v32` in the root `sw.js`; Volume I uses `kerala-app-v32`
+  in `kerala/sw.js`.
 - Add photos at 1200-ish px to `assets/plates/NAME.jpg` and a small copy to
   `assets/thumbs/NAME.jpg`; then add both to the notebook `CORE` list. Credit
   must go in `data.js` and in the app's **Photographs & credits** sheet.
-- Do not change the root Kerala app's data keys. Its worker is only allowed the
-  `/diary/` guard added for this shelf.
+- Do not change the Kerala app's data keys or its UI. It now lives at
+  `../kerala/`; the root URL is only a doorway to this shelf. The root gateway
+  worker skips `/diary/` and `/kerala/`; the Kerala worker skips `/diary/`.
 - Service workers need http(s); use the local server below, not `file://`.
 
 ### Local preview
@@ -201,4 +203,4 @@ The shelf's Kerala cover is the Alleppey houseboat plate from the Kerala app
 Fonts: **Newsreader** (Production Type) and **IBM Plex Sans / IBM Plex Mono**
 (IBM) are self-hosted under the SIL Open Font License 1.1; licence files are in
 `ooty/assets/fonts/`. **Gloock** is used only for the Kerala cover on the shelf
-and is credited in the root `fonts/` folder.
+and is credited in the `../kerala/fonts/` folder.

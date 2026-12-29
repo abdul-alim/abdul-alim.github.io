@@ -223,7 +223,7 @@
         <div class="hero-facts">
           <div class="fact"><span class="fact-label">Date</span><span class="fact-value">${fmtDate(d.date)}</span></div>
           <div class="fact"><span class="fact-label">The road</span><span class="fact-value">${travel}</span></div>
-          <div class="fact"><span class="fact-label">Tonight</span><span class="fact-value">${esc(base.name)}</span></div>
+          <div class="fact"><span class="fact-label">Tonight</span><span class="fact-value">${esc(base.stayName || base.name)}</span></div>
         </div>
         <p class="hero-climate"><span class="cloud-dot"></span>${esc(base.name)} · ${esc(base.alt)} · usually ${esc(base.range)} — ${esc(base.climate)}</p>
       </div>
@@ -281,10 +281,13 @@
     const base = DATA.bases[d.base];
     return `<div class="stay-card">
       <p class="card-kicker">The bed</p>
-      <h3>${esc(base.name)}<span class="stay-meta">${esc(base.nights)} · ${esc(base.alt)}</span></h3>
+      <h3>${esc(base.stayName || base.name)}<span class="stay-meta">${esc(base.nights)} · ${esc(base.alt)}</span></h3>
       <ul class="stay-list">${base.shortlist.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
       <p class="stay-note">${esc(base.stayNote)}</p>
-      <a class="stay-link" href="?tab=money" data-tab="money">Beds &amp; costs ${ARROW}</a>
+      <div class="stay-links">
+        ${base.stayUrl ? `<a class="stay-link" href="${esc(base.stayUrl)}" target="_blank" rel="noopener">Open ${esc(base.stayName || base.name)} in Maps <span aria-hidden="true">↗</span></a>` : ""}
+        <a class="stay-link" href="?tab=money" data-tab="money">Beds &amp; costs ${ARROW}</a>
+      </div>
     </div>`;
   }
 
@@ -691,13 +694,13 @@
         <header class="page-head">
           <p class="eyebrow">The money</p>
           <h1>What the slow trip costs.</h1>
-          <p class="lede">A rough budget for the whole family — an allowance to plan by, not a quote. Nothing is booked yet. The buffer is part of the plan, not a failure.</p>
+          <p class="lede">A rough budget for the whole family — the stay is booked, everything else is an allowance to plan by, not a quote. The buffer is part of the plan, not a failure.</p>
         </header>
         <div class="money-grid">
           <section class="ledger-card" aria-labelledby="total-label">
             <p class="total-label" id="total-label">Rough total · the four of us</p>
             <div class="total-money">${inr(m.total)}</div>
-            <p class="total-sub">${DAYS} days · ${DATA.meta.nights} nights · an estimate, not a booking</p>
+            <p class="total-sub">${DAYS} days · ${DATA.meta.nights} nights · the stay is booked; the rest is an estimate</p>
             <div class="stackbar" aria-hidden="true">${m.items.map((it) => `<span style="flex:${it.amount} 1 0;background:${it.color}" title="${esc(it.name)}"></span>`).join("")}</div>
             <div class="budget-list">${m.items.map((it) => `<div class="budget-row" style="--c:${it.color}"><span class="b-dot"></span><span><span class="b-name">${esc(it.name)}</span><span class="b-sub">${esc(it.sub)}</span></span><span class="b-amt">${inr(it.amount)}</span></div>`).join("")}</div>
             <p class="ledger-note">${esc(m.note)}</p>
@@ -707,7 +710,7 @@
             <h2 id="staybill-title">The beds</h2>
             <div class="bill-list">${m.stays.map((s) => `<div class="bill-row"><div><span class="br-name">${esc(s.name)}</span><span class="br-when">${esc(s.when)} · ${s.nights} night${s.nights === 1 ? "" : "s"}</span></div><span class="br-amt">${inr(s.amount)}</span></div>`).join("")}</div>
             <div class="bill-total"><small>Stays, ${DATA.meta.nights} nights</small><span>${inr(staysTotal)}</span></div>
-            <p class="bill-note">Shortlists are in each day’s “The bed” card. Ask for a heater, hot water, parking and a real family room. All of it is an allowance, not a reservation.</p>
+            <p class="bill-note">Sun Bright Inn is booked for all four nights — Gori Shola Road, Charring Cross. Confirm the heater, hot water and parking with them. Everything else is an allowance, not a reservation.</p>
             <a class="bill-link" href="#prep">The before-we-go list ${ARROW}</a>
           </aside>
         </div>

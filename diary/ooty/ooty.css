@@ -411,6 +411,8 @@ html[data-theme="dark"] .stop.done .stop-check { color: #0e211a; }
 .stay-note { margin-top: 11px; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
 .stay-card .stay-link { display: inline-block; margin-top: 12px; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.02em; text-decoration: none; color: var(--accent-ink); }
 .stay-card .stay-link:hover { text-decoration: underline; }
+.stay-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; }
+.stay-links .stay-link { margin-top: 0; }
 
 /* A page for today */
 .notebook { margin-top: clamp(44px, 6vw, 76px); padding-top: 27px; border-top: 1px solid var(--ink); }

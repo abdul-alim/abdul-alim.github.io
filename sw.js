@@ -1,131 +1,50 @@
-/* Kerala by road — offline service worker.
-   Bump CACHE when you change index.html or the icons. */
-const CACHE = "kerala-v31";
-const RUNTIME = "kerala-rt-v31";
+/* The Family Field Books — root gateway worker.
+   The root URL is now just a doorway to /diary/. This worker keeps that
+   doorway working offline, and leaves the field books and Kerala to their
+   own workers and caches. */
+const CACHE = "kerala-gateway-v32";
 
-const CORE = [
-  "./",
-  "./index.html",
-  "./manifest.webmanifest",
-  "./favicon.ico",
-  "./apple-touch-icon.png",
-  "./apple-touch-icon-precomposed.png",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/maskable-192.png",
-  "./icons/maskable-512.png",
-  "./icons/apple-touch-icon.png",
-  "./photos/us-1.jpg",
-  "./photos/us-2.jpg",
-  "./fonts/gloock-latin.woff2",
-  "./fonts/schibsted-grotesk-latin.woff2",
-  "./photos/plates/01.jpg",
-  "./photos/plates/02.jpg",
-  "./photos/plates/03.jpg",
-  "./photos/plates/04.jpg",
-  "./photos/plates/05.jpg",
-  "./photos/plates/06.jpg",
-  "./photos/plates/07.jpg",
-  "./photos/plates/08.jpg",
-  "./photos/plates/09.jpg",
-  "./photos/plates/01t.jpg",
-  "./photos/plates/02t.jpg",
-  "./photos/plates/03t.jpg",
-  "./photos/plates/04t.jpg",
-  "./photos/plates/05t.jpg",
-  "./photos/plates/06t.jpg",
-  "./photos/plates/07t.jpg",
-  "./photos/plates/08t.jpg",
-  "./photos/plates/09t.jpg",
-];
-
-self.addEventListener("install", (e) => {
-  e.waitUntil(
-    (async () => {
-      const cache = await caches.open(CACHE);
-      await Promise.all(
-        CORE.map((u) => cache.add(new Request(u, { cache: "reload" })).catch(() => {}))
-      );
-      self.skipWaiting();
-    })()
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE)
+      .then((cache) => Promise.all(["./", "./index.html"].map((url) => cache.add(new Request(url, { cache: "reload" })).catch(() => {}))))
+      .then(() => self.skipWaiting())
   );
 });
 
-self.addEventListener("activate", (e) => {
-  e.waitUntil(
-    (async () => {
-      const keys = await caches.keys();
-      await Promise.all(keys.filter((k) => k.startsWith("kerala-") && k !== CACHE && k !== RUNTIME).map((k) => caches.delete(k)));
-      await self.clients.claim();
-    })()
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys.filter((key) => key.startsWith("kerala-") && !key.startsWith("kerala-gateway-") && !key.startsWith("kerala-app-"))
+          .map((key) => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
   );
 });
 
-self.addEventListener("fetch", (e) => {
-  const req = e.request;
-  if (req.method !== "GET") return;
-  const url = new URL(req.url);
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
 
-  /* The field books live beneath /diary/ with their own workers and caches.
-     Leave every request there to them — including navigations, so a diary
-     page can never be written into this app's cached index.html. */
+  /* /diary/ (the shelf + Ooty notebook) and /kerala/ (Volume I) have their own
+     workers. Never intercept them here. */
   if (url.pathname.startsWith(new URL("diary/", self.registration.scope).pathname)) return;
+  if (url.pathname.startsWith(new URL("kerala/", self.registration.scope).pathname)) return;
 
-  /* Weather must never come from a cache, so let the browser handle it. */
-  if (url.hostname === "api.open-meteo.com") return;
-
-  /* Page loads: always go to the network so edits land immediately.
-     Without cache:"reload" the browser may answer from its own HTTP cache,
-     and GitHub Pages sends max-age=600, so a deploy could take ten minutes
-     to appear. Fall back to the cached app only when offline. */
-  if (req.mode === "navigate") {
-    e.respondWith(
-      (async () => {
-        try {
-          const fresh = await fetch(new Request(req, { cache: "reload" }));
-          const cache = await caches.open(CACHE);
-          cache.put("./index.html", fresh.clone());
-          return fresh;
-        } catch (err) {
-          const cache = await caches.open(CACHE);
-          return (await cache.match("./index.html")) || (await cache.match("./")) || Response.error();
-        }
-      })()
-    );
-    return;
-  }
-
-  /* Own files: cache first, so the app opens instantly and works offline. */
-  if (url.origin === location.origin) {
-    e.respondWith(
-      (async () => {
-        const cache = await caches.open(CACHE);
-        const hit = await cache.match(req, { ignoreSearch: true });
-        if (hit) return hit;
-        try {
-          const fresh = await fetch(req);
-          if (fresh && fresh.ok) cache.put(req, fresh.clone());
-          return fresh;
-        } catch (err) {
-          return (await cache.match("./index.html")) || Response.error();
-        }
-      })()
-    );
-    return;
-  }
-
-  /* Fonts and Wikipedia photos: show the cached copy, refresh it in the background. */
-  e.respondWith(
-    (async () => {
-      const cache = await caches.open(RUNTIME);
-      const hit = await cache.match(req);
-      const net = fetch(req)
-        .then((res) => {
-          if (res && (res.ok || res.type === "opaque")) cache.put(req, res.clone());
-          return res;
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(new Request(request, { cache: "reload" }))
+        .then((response) => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE).then((cache) => cache.put("./index.html", copy));
+          }
+          return response;
         })
-        .catch(() => null);
-      return hit || (await net) || Response.error();
-    })()
-  );
+        .catch(() => caches.match("./index.html"))
+    );
+  }
 });

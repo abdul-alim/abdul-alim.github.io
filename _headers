@@ -3,25 +3,31 @@
 /manifest.webmanifest
   Content-Type: application/manifest+json
 
-# The service worker must never be cached hard, or updates never land.
 /sw.js
   Cache-Control: no-cache
 
-# Page loads are handled network-first by the service worker. Keep the HTTP
-# cache short too, so a deploy cannot hide behind it for ten minutes.
 /index.html
   Cache-Control: no-cache
 
-/icons/*
+/kerala/manifest.webmanifest
+  Content-Type: application/manifest+json
+
+/kerala/sw.js
+  Cache-Control: no-cache
+
+/kerala/index.html
+  Cache-Control: no-cache
+
+/kerala/icons/*
   Cache-Control: public, max-age=604800
 
-/fonts/*
+/kerala/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
-/photos/*
+/kerala/photos/*
   Cache-Control: public, max-age=604800
 
-/photos/plates/*
+/kerala/photos/plates/*
   Cache-Control: public, max-age=31536000, immutable
 
 # The field books: each notebook has its own service worker and must not be
