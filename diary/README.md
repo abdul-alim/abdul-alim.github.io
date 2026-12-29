@@ -100,7 +100,7 @@ notebook is marked `noindex, nofollow`; it is a private family book.
 | `diary/shelf.css` | Shelf theme: deep plum, brass and book covers |
 | `diary/shelf.js` | Registers the shelf worker and updates older site workers |
 | `diary/manifest.webmanifest` | Shelf PWA: "The Family Field Books" |
-| `diary/sw.js` | Shelf worker, cache `fieldbooks-v3`; ignores `ooty/` |
+| `diary/sw.js` | Shelf worker, cache `fieldbooks-v4`; ignores `ooty/` |
 | `diary/icons/` | Shelf home-screen icons (three books on a shelf) |
 | `diary/ooty/index.html` | The Nilgiri Notebook shell, theme script, navigation, dialogs |
 | `diary/ooty/data.js` | **All content and all planning data** — days, stops, photos, bases, money, prep lists |
@@ -141,8 +141,8 @@ notebook is marked `noindex, nofollow`; it is a private family book.
   `guide` (big, more, smalls, family, end), all pointing at the same photo keys.
 - After changing anything in `diary/ooty/`, bump `CACHE` in
   `diary/ooty/sw.js` from `nilgiri-v7` to the next number. Do the same for
-  `fieldbooks-v3` in `diary/sw.js` after changing the shelf. The root doorway
-  uses `kerala-gateway-v32` in the root `sw.js`; Volume I uses `kerala-app-v32`
+  `fieldbooks-v4` in `diary/sw.js` after changing the shelf. The root doorway
+  uses `kerala-gateway-v33` in the root `sw.js`; Volume I uses `kerala-app-v32`
   in `kerala/sw.js`.
 - Add photos at 1200-ish px to `assets/plates/NAME.jpg` and a small copy to
   `assets/thumbs/NAME.jpg`; then add both to the notebook `CORE` list. Credit

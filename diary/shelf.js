@@ -4,8 +4,10 @@
 
   window.addEventListener("load", function () {
     navigator.serviceWorker.register("sw.js").then(function () {
-      /* If an older worker for the wider site is still active, ask every
-         registration for an update so its scope guard is in place too. */
+      /* A visitor who lands here before ever touching the root still needs
+         the root doorway worker installed for `/`. Register it as well, then
+         ask every registration for an update so both scope guards are current. */
+      navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(function () {});
       return navigator.serviceWorker.getRegistrations();
     }).then(function (regs) {
       regs.forEach(function (reg) { try { reg.update(); } catch (e) {} });

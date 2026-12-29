@@ -21,7 +21,12 @@
     a { color: #e6c896; text-underline-offset: 4px; }
     a:hover { color: #fff4db; }
   </style>
-  <script>location.replace("diary/");</script>
+  <script>
+    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    }
+    location.replace("diary/");
+  </script>
   <noscript><meta http-equiv="refresh" content="0; url=diary/"></noscript>
 </head>
 <body>

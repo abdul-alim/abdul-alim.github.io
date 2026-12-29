@@ -2,7 +2,7 @@
    The root URL is now just a doorway to /diary/. This worker keeps that
    doorway working offline, and leaves the field books and Kerala to their
    own workers and caches. */
-const CACHE = "kerala-gateway-v32";
+const CACHE = "kerala-gateway-v33";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -16,7 +16,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((key) => key.startsWith("kerala-") && !key.startsWith("kerala-gateway-") && !key.startsWith("kerala-app-"))
+        keys.filter((key) => key.startsWith("kerala-") && key !== CACHE && !key.startsWith("kerala-app-"))
           .map((key) => caches.delete(key))
       ))
       .then(() => self.clients.claim())
