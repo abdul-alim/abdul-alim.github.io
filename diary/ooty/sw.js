@@ -1,6 +1,6 @@
 /* The Nilgiri Notebook — offline copies of its own pages and photos.
    This cache is deliberately narrow: it only ever removes "nilgiri-" caches. */
-const CACHE = "nilgiri-v7";
+const CACHE = "nilgiri-v8";
 const CORE = [
   "./",
   "./index.html",

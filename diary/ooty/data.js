@@ -45,7 +45,7 @@ window.OOTY = {
       "id": "V",
       "name": "The road home",
       "color": "#5E687B",
-      "lead": "Down the ghats, past Salem and home across the plains. The last page of this short book."
+      "lead": "Down the Gudalur road at dawn, through Mudumalai and Bandipur, then Mysuru, Bengaluru and home. The last page of this short book."
     }
   ],
   "bases": {
@@ -542,52 +542,76 @@ window.OOTY = {
       "n": 5,
       "date": "2027-01-03",
       "ch": 4,
-      "title": "Home, with tea in our bags",
-      "km": 525,
-      "drive": "10–11 h",
+      "title": "Home through the forest",
+      "km": 615,
+      "drive": "11–12 h",
       "base": "home",
       "photo": "family2",
-      "sub": "The long drive down the ghats and across the plains. One last flask of tea, a proper breakfast, and Potheri by evening.",
+      "sub": "Out through Gudalur while it is still dark, then Mudumalai and Bandipur at first light. The long way round by Mysuru and Bengaluru, and home by late afternoon.",
       "timeline": [
         {
-          "time": "06:00",
+          "time": "04:30",
           "name": "Leave Ooty",
-          "text": "Leave before the Sunday return traffic builds. The ghat is the slow bit; get it done in the morning.",
-          "q": "Ooty to Potheri",
+          "text": "Coffee in the flask, bags in the boot the night before. Take the Gudalur road downhill before the hills wake up — this is the long way home.",
+          "q": "Ooty to Gudalur",
           "tag": "Drive",
-          "tip": "About 525 km and 10–11 hours of driving. Pack the car the night before; fill fuel on Day 4."
+          "tip": "About 615 km today, 11–12 hours door to door. You want to pass Mudumalai and Bandipur at first light, not in the dark."
         },
         {
-          "time": "07:30",
-          "name": "Down the 36 hairpins",
-          "text": "Let the engine help on the descent, keep it slow, and enjoy the last look at the valley.",
-          "q": "Mettupalayam to Ooty",
-          "tag": "Drive",
-          "tip": "Use a lower gear instead of riding the brakes. If mist comes down, take it slowly."
+          "time": "05:45",
+          "name": "Fuel in Gudalur",
+          "text": "The last proper town before the forest. Fill the tank, check the tyres, and let everyone stretch.",
+          "q": "Gudalur, Tamil Nadu",
+          "tag": "Fuel",
+          "tip": "Top up here even if the tank is half full. There is no fuel again until Gundlupet."
+        },
+        {
+          "time": "06:15",
+          "name": "Mudumalai, at first light",
+          "text": "Through Theppakadu with the windows up and the forest waking on both sides. This is a corridor, not a stop: no getting down, no honking, no feeding.",
+          "q": "Theppakadu, Mudumalai, Tamil Nadu",
+          "tag": "Forest",
+          "tip": "Mudumalai is a tiger reserve. Watch for elephants and gaur; keep the children quiet and the car moving."
+        },
+        {
+          "time": "06:45",
+          "name": "Bandipur, keep moving",
+          "text": "Across the Karnataka line and straight through Bandipur. The tarmac is narrow and the animals have right of way; stay inside and roll on.",
+          "q": "Bandipur Tiger Reserve",
+          "tag": "Forest",
+          "tip": "Cars may not travel this road at night. Leave Ooty early and do the crossing at dawn — and no stops inside the forest."
+        },
+        {
+          "time": "07:15",
+          "name": "Breakfast in Gundlupet",
+          "text": "Out of the trees, into a proper breakfast. Forty-five minutes and a hot cup of tea.",
+          "q": "Gundlupet, Karnataka",
+          "tag": "Break",
+          "tip": "You are off the forest road now. Fill up again here if you skipped Gudalur — or just get coffee."
         },
         {
           "time": "08:30",
-          "name": "Breakfast in Mettupalayam",
-          "text": "Out of the hills and into a proper breakfast. Stretch every leg.",
-          "q": "Mettupalayam, Tamil Nadu",
-          "tag": "Break",
-          "tip": "Forty-five minutes. You are on the plains now."
+          "name": "Round Mysuru",
+          "text": "Take the outer ring road and keep the city at arm’s length. Palaces on one side, the highway home on the other.",
+          "q": "Mysuru, Karnataka",
+          "tag": "Drive",
+          "tip": "Do not try to drive through the centre. Follow the ring-road signs for Bengaluru."
         },
         {
-          "time": "11:00",
-          "name": "Salem: fuel and a stretch",
-          "text": "About 300 km still ahead. Fill up, use the loo, drink water.",
-          "q": "Salem, Tamil Nadu",
-          "tag": "Stop",
-          "tip": "A good spot to swap drivers if needed."
+          "time": "10:45",
+          "name": "Bengaluru, take the ring road",
+          "text": "The NICE Road or outer ring road cuts around some of the city traffic. From here it is the Hosur highway and the long last run south.",
+          "q": "Bengaluru, Karnataka",
+          "tag": "Drive",
+          "tip": "The NICE Road needs a toll — keep some cash or a working card at hand. Traffic can eat an hour in a blink."
         },
         {
-          "time": "12:30",
-          "name": "Lunch near Krishnagiri",
-          "text": "One last real meal before the city. No rushing.",
-          "q": "Krishnagiri, Tamil Nadu",
+          "time": "12:00",
+          "name": "Lunch near Hosur",
+          "text": "One last proper meal and a leg stretch before the final four hours.",
+          "q": "Hosur, Tamil Nadu",
           "tag": "Eat",
-          "tip": "If you are ahead of time, make it a long lunch; if late, buy parathas and keep moving."
+          "tip": "If the morning has gone well, eat here; if not, buy something to take. You should be home around 4.30–5 pm."
         },
         {
           "time": "16:30",
@@ -595,21 +619,22 @@ window.OOTY = {
           "text": "Unpack the bags, put the tea in the kitchen, and leave the suitcases where they fall.",
           "q": "Potheri",
           "tag": "Home",
-          "tip": "You should be home around 4:30 pm if you leave at six. Keep the snacks where an adult can reach them."
+          "tip": "You should be home around 4:30–5:00 pm if you leave at 4:30. Keep the snacks where an adult can reach them."
         }
       ],
       "notes": [
-        "No sightseeing today. Leave by six; the return traffic starts by mid-morning.",
-        "The ghat has 36 hairpins. Use a lower gear, not the brakes, and don’t stop on a bend.",
-        "You should be home by about 4:30 pm if you leave at six.",
-        "The trip is not over until the engine is off. Phone a grandmother; then start the walk of the hill."
+        "No sightseeing today — the forest is the sight. Leave Ooty by 4:30 am, fill up in Gudalur, and be at Theppakadu for first light.",
+        "Mudumalai and Bandipur are no-stopping corridors. No getting down, no feeding, no honking; keep the doors locked and watch for elephants, gaur and deer.",
+        "Cars cannot cross Bandipur at night. Do the forest in daylight and be past Gundlupet by breakfast. This is the Gudalur road, not the Kalhatti ghat.",
+        "If the forest is closed or you are behind time, ask at the gate and follow their instruction — do not try a night crossing.",
+        "You should be home around 4:30–5:00 pm if you leave at 4:30. The trip is not over until the engine is off; phone a grandmother, then start the walk of the hill."
       ],
-      "rain": "Take it slow. There is no reason to hurry home.",
+      "rain": "Wet roads and mist on the Gudalur descent, animals near the carriageway. Take it slowly and keep the forest crossing in daylight; if the forest is closed, follow the gate staff.",
       "prompt": "Write the last line of this volume."
     }
   ],
   "money": {
-    "total": 64500,
+    "total": 65500,
     "items": [
       {
         "name": "Stays",
@@ -619,8 +644,8 @@ window.OOTY = {
       },
       {
         "name": "Fuel",
-        "sub": "about 1,300 km with local running",
-        "amount": 11000,
+        "sub": "about 1,400 km with local running",
+        "amount": 12000,
         "color": "#5D7F96"
       },
       {
@@ -730,8 +755,8 @@ window.OOTY = {
         },
         {
           "id": "c4",
-          "t": "Full tank before Mettupalayam",
-          "d": "Top up at Mettupalayam on Day 1; fill again in Ooty before the drive home on Day 5."
+          "t": "Full tank before the forest",
+          "d": "Top up at Mettupalayam on Day 1; fill again in Ooty before the Day 5 forest run. Top up at Gudalur before Mudumalai."
         },
         {
           "id": "c5",
@@ -801,8 +826,8 @@ window.OOTY = {
   "guide": {
     "eyebrow": "The field guide",
     "title": "The wider Nilgiris.",
-    "lede": "Five days can hold one good loop, not a whole plateau. These are the places we left out — the sixth-day list — and the photographs that make the case for coming back.",
-    "bigTitle": "The sixth day",
+    "lede": "Five days can hold one good loop, not a whole plateau. Mudumalai is now the road home; the rest of these are the sixth-day list — and the photographs that make the case for coming back.",
+    "bigTitle": "If we had a sixth day",
     "bigNote": "Two places that deserve their own morning.",
     "big": [
       {
@@ -810,7 +835,7 @@ window.OOTY = {
         "kicker": "The one we'd add first",
         "title": "Mudumalai",
         "meta": "≈67 km · a full day",
-        "text": "Theppakadu's safari gate is two hours down the Gudalur road. An early forest jeep or bus, the forest itself, and the long climb home: that is a whole day. Choose this over Avalanche & Pykara if you would rather see elephants than waterfalls.",
+        "text": "You'll pass Theppakadu's gate on the way home now — straight through the forest at first light, no stopping. A proper morning inside is still the day we'd add first: a forest safari, the jungle itself, and the long climb back to Ooty.",
         "tip": "Carry original photo ID for all four. Seats are first come — be at the gate early, and keep a warm layer for dawn."
       },
       {

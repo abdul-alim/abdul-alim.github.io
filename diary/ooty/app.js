@@ -367,28 +367,36 @@
     ];
     const legs = [
       { d: "M787 510 C733 465 673 449 608 411 C541 365 458 327 366 312", c: DATA.chapters[0].color },
-      { d: "M366 312 C470 348 540 409 608 411 C678 464 732 491 787 510", c: DATA.chapters[4].color }
+      { d: "M366 312 C337 296 306 285 279 291 C255 300 246 333 250 362 C254 396 284 415 317 429 C359 447 393 463 432 473 C510 494 571 503 642 505 C700 507 755 517 787 510", c: DATA.chapters[4].color }
     ];
     const trips = [
       { d: "M366 312 C333 295 303 280 283 251", x: 283, y: 251, lx: 269, ly: 246, an: "end", t: "Pykara" },
       { d: "M366 312 C379 303 391 296 405 286", x: 405, y: 286, lx: 419, ly: 278, an: "start", t: "Doddabetta" },
       { d: "M366 312 C405 335 429 387 454 402", x: 454, y: 402, lx: 468, ly: 435, an: "start", t: "Coonoor" },
       { d: "M454 402 C470 380 488 357 510 345", x: 510, y: 345, lx: 521, ly: 338, an: "start", t: "Kotagiri" },
-      { d: "M366 312 C337 337 311 351 292 361", x: 292, y: 361, lx: 279, ly: 394, an: "end", t: "Avalanche" }
+      { d: "M366 312 C337 337 311 351 292 361", x: 292, y: 361, lx: 304, ly: 394, an: "start", t: "Avalanche" }
     ];
     const stops = [
       { x: 787, y: 510, lx: 787, ly: 543, an: "middle", t: "Potheri", c: DATA.chapters[4].color },
       { x: 608, y: 411, lx: 620, ly: 399, an: "start", t: "Salem", c: DATA.chapters[0].color },
       { x: 366, y: 312, lx: 344, ly: 305, an: "end", t: "Ooty", c: DATA.chapters[1].color }
     ];
+    const vias = [
+      { x: 279, y: 291, lx: 263, ly: 277, an: "end", t: "Gudalur" },
+      { x: 317, y: 429, lx: 327, ly: 462, an: "middle", t: "Mudumalai · Bandipur" },
+      { x: 500, y: 486, lx: 500, ly: 518, an: "middle", t: "Mysuru" },
+      { x: 642, y: 505, lx: 642, ly: 537, an: "middle", t: "Bengaluru" }
+    ];
     const tripMarks = trips.map((t) => `<path class="map-trip-leg" d="${t.d}"/><circle cx="${t.x}" cy="${t.y}" r="3.2" fill="var(--accent)"/>`).join("");
     const tripLabels = trips.map((t) => `<text x="${t.lx}" y="${t.ly}" class="map-trip-label" text-anchor="${t.an}">${t.t}</text>`).join("");
     const routePaths = legs.map((l, i) => `<path class="map-route-base" d="${l.d}"/><path class="map-leg" d="${l.d}" pathLength="1" stroke="${l.c}" style="animation-delay:${(i * 0.16).toFixed(2)}s"/>`).join("");
     const stopDots = stops.map((s) => `<circle class="map-point-ring" cx="${s.x}" cy="${s.y}" r="10" stroke="${s.c}"/><circle class="map-point" cx="${s.x}" cy="${s.y}" r="4.6" fill="${s.c}"/>`).join("");
     const stopLabels = stops.map((s) => `<text x="${s.lx}" y="${s.ly}" class="map-label" text-anchor="${s.an}">${s.t}</text>`).join("");
+    const viaDots = vias.map((v) => `<circle cx="${v.x}" cy="${v.y}" r="3" fill="var(--ink-2)" stroke="var(--bg-2)" stroke-width="1.5"/>`).join("");
+    const viaLabels = vias.map((v) => `<text x="${v.lx}" y="${v.ly}" class="map-label small" text-anchor="${v.an}">${v.t}</text>`).join("");
     return `<svg class="map-svg" viewBox="0 0 860 560" role="img" aria-labelledby="map-title map-desc">
       <title id="map-title">A sketch map of five days in the Nilgiris</title>
-      <desc id="map-desc">Road stops at Potheri, Salem and Ooty, with dotted day trips to Pykara, Doddabetta, Coonoor, Kotagiri and Avalanche. Ooty is the base for four nights. Schematic, not to scale.</desc>
+      <desc id="map-desc">Road stops at Potheri, Salem and Ooty. Day 1 climbs by Salem; Day 5 comes home through Gudalur, Mudumalai, Bandipur, Mysuru and Bengaluru. Dotted day trips go to Pykara, Doddabetta, Coonoor, Kotagiri and Avalanche. Ooty is the base for four nights. Schematic, not to scale.</desc>
       <defs><pattern id="ootyDots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.05" fill="var(--line)" opacity=".7"/></pattern></defs>
       <rect width="860" height="560" fill="var(--bg-2)"/>
       <rect width="860" height="560" fill="url(#ootyDots)"/>
@@ -398,17 +406,18 @@
       <g>${tripMarks}</g>
       <g>${routePaths}</g>
       <g>${stopDots}</g>
-      <g>${stopLabels}${tripLabels}</g>
-      <text x="530" y="502" class="map-micro" text-anchor="start">DAY 1 UP · DAY 5 HOME</text>
+      <g>${viaDots}</g>
+      <g>${stopLabels}${viaLabels}${tripLabels}</g>
       <g class="map-compass"><path d="M805 64v27M805 64l-5 9M805 64l5 9" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round"/><text x="805" y="54" text-anchor="middle" class="map-compass">N</text></g>
     </svg>`;
   }
 
   function elevationSvg() {
     const pts = [
-      [45, 40, "Potheri", "start"], [155, 278, "Salem", "middle"], [260, 330, "", "middle"],
-      [385, 2240, "Ooty", "middle"], [495, 1850, "Coonoor", "middle"], [600, 1793, "Kotagiri", "middle"],
-      [705, 2240, "Ooty", "middle"], [795, 330, "", "middle"], [870, 278, "Salem", "middle"], [940, 40, "Potheri", "end"]
+      [45, 40, "Potheri", "start"], [155, 278, "Salem", "middle"],
+      [340, 2240, "Ooty", "middle"], [440, 1850, "Coonoor", "middle"], [520, 1793, "Kotagiri", "middle"],
+      [600, 2240, "Ooty", "middle"], [690, 1000, "Gudalur", "middle"], [760, 760, "Mysuru", "middle"],
+      [840, 920, "Bengaluru", "middle"], [946, 40, "Potheri", "end"]
     ];
     const top = 52, bottom = 195;
     const y = (alt) => bottom - (alt / 2300) * (bottom - top);
@@ -429,7 +438,7 @@
     const grid = [0, 1000, 2000].map((a) => `<line class="elev-grid" x1="38" x2="950" y1="${y(a)}" y2="${y(a)}"/><text class="elev-axis" x="2" y="${y(a) + 3}">${a === 0 ? "0" : num(a) + " m"}</text>`).join("");
     const labels = pts.map((p, i) => p[2] ? `<circle class="elev-dot" cx="${p[0]}" cy="${xy[i][1]}" r="${p[1] > 2000 ? 4 : 3}"/><text class="elev-label" x="${p[0]}" y="226" text-anchor="${p[3]}">${p[2]}</text><text class="elev-alt" x="${p[0]}" y="242" text-anchor="${p[3]}">${p[1] ? num(p[1]) + " m" : ""}</text>` : "").join("");
     return `<svg class="elev-svg" viewBox="0 0 960 252" role="img" aria-labelledby="elev-title elev-desc">
-      <title id="elev-title">Elevation profile of the five days</title><desc id="elev-desc">From 40 metres at Potheri up to 2,240 metres at Ooty, the Coonoor and Kotagiri loop, and the long road home.</desc>
+      <title id="elev-title">Elevation profile of the five days</title><desc id="elev-desc">From 40 metres at Potheri up to 2,240 metres at Ooty, the Coonoor and Kotagiri loop, then down through Gudalur, Bandipur, Mysuru and Bengaluru to Potheri.</desc>
       ${grid}
       <path class="elev-area" d="${area}"/>
       <path class="elev-line" d="${line}"/>
@@ -465,7 +474,7 @@
         <header class="page-head">
           <p class="eyebrow">The route · ${DAYS} days, ${DATA.meta.nights} nights</p>
           <h1>Two long roads, three slow days.</h1>
-          <p class="lede">The long road up, three days in the high country — Ooty’s gardens, the Coonoor–Kotagiri loop and a morning at Avalanche — then the same road home. The line is a sketch and not to scale; the numbers are a plan, not a promise. The 36 hairpins from Mettupalayam are a daylight job, never an evening one.</p>
+          <p class="lede">The long road up, three days in the high country — Ooty’s gardens, the Coonoor–Kotagiri loop and a morning at Avalanche — then home through the forests and the cities: Mudumalai, Bandipur, Mysuru and Bengaluru. The line is a sketch and not to scale; the numbers are a plan, not a promise. The Mettupalayam climb has 36 hairpins; the Gudalur descent wants a clear head and a full tank.</p>
         </header>
         <div class="route-top">
           <div class="map-card">
@@ -485,9 +494,9 @@
         </div>
         <section class="elev-card" aria-labelledby="elev-copy-title">
           <div class="elev-copy">
-            <p class="eyebrow no-rule">The climb</p>
+            <p class="eyebrow no-rule">The climb &amp; the way down</p>
             <h2 id="elev-copy-title">From 40 m to 2,240 m.</h2>
-            <p>The ghat road gains almost all of it in one morning. Give the car and the passengers time to settle before that first walk in Ooty.</p>
+            <p>The ghat road gains almost all of it in one morning. Give the car and the passengers time to settle before that first walk in Ooty. The road home falls through Gudalur and the Bandipur forest, then runs across the plateau by Mysuru and Bengaluru.</p>
           </div>
           ${elevationSvg()}
         </section>
@@ -499,8 +508,8 @@
           </div>
         </section>
         <div class="road-notes">
-          <article class="road-note"><span class="num">01</span><h3>Fill before the climb</h3><p>Top up at Mettupalayam on Day 1 — don’t rely on the small ghat pumps. Do it again before leaving Ooty on Day 5.</p></article>
-          <article class="road-note"><span class="num">02</span><h3>Do the hairpins by day</h3><p>The ghat roads are a daylight job. If the mist comes down, headlights on, pull into a bay only where it is safe, and let it pass.</p></article>
+          <article class="road-note"><span class="num">01</span><h3>Fill before the forest</h3><p>Top up at Mettupalayam on Day 1, then again in Ooty before the Day 5 run. Fill at Gudalur too: the next fuel is Gundlupet.</p></article>
+          <article class="road-note"><span class="num">02</span><h3>A forest, not a stop</h3><p>No getting out, no feeding and no honking in Mudumalai or Bandipur. Cars may not cross at night, so leave Ooty by 4:30 and take the stretch at first light.</p></article>
           <article class="road-note"><span class="num">03</span><h3>The blue train, on Friday</h3><p>56139 leaves Ooty at 09:15 and reaches Coonoor at 10:20. Return on 56137 at 14:00, back at 15:05. Daily service; book on IRCTC.</p></article>
         </div>
       </div>

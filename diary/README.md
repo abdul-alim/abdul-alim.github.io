@@ -43,14 +43,14 @@ fares were checked in **December 2026**; confirm again before you go.
 - **Route** — a hand-drawn schematic map, the chapter list, an elevation profile
   from 40 m to 2,240 m, and all 5 days as a day-by-day ledger. It also has the
   road notes.
-- **Field guide** — the sixth-day list: the major Nilgiri places that do not fit
-  into five days (Mudumalai, Needle Rock and Gudalur, Kotagiri and Kodanad,
-  Catherine Falls, the tea hills) plus the small garden details and the family
-  photograph — 12 photographs that were waiting outside the five-day plan.
+- **Field guide** — the sixth-day list: the Nilgiri places that do not fit into
+  five days (Needle Rock and Gudalur, Kotagiri and Kodanad, Catherine Falls,
+  the tea hills), plus a fuller Mudumalai safari page, the small garden details
+  and the family photograph — 12 photographs.
 - **Diary** — one blank page per day, 5 of them. Writing is saved on this phone
   (`localStorage`), never uploaded. Filter by chapter, or open **Read the written
   pages** for a clean reading view of everything filled in so far.
-- **Money** — rough total ₹64,500 for the four of us, where the nights fall,
+- **Money** — rough total ₹65,500 for the four of us, where the nights fall,
   the Sun Bright Inn stay, and the 22 Before-we-go ticks.
 
 There is a day/night appearance switch in the masthead. It starts from the
@@ -106,7 +106,7 @@ notebook is marked `noindex, nofollow`; it is a private family book.
 | `diary/ooty/data.js` | **All content and all planning data** — days, stops, photos, bases, money, prep lists |
 | `diary/ooty/ooty.css` | Notebook theme and layout |
 | `diary/ooty/app.js` | Renderer, state, diary, sheets, map and chart drawing |
-| `diary/ooty/sw.js` | Notebook worker, cache `nilgiri-v7`; only deletes `nilgiri-` caches |
+| `diary/ooty/sw.js` | Notebook worker, cache `nilgiri-v8`; only deletes `nilgiri-` caches |
 | `diary/ooty/manifest.webmanifest` | "The Nilgiri Notebook" PWA with Today/Route/Field guide/Diary/Money shortcuts |
 | `diary/ooty/assets/fonts/` | Newsreader (upright + italic), IBM Plex Sans, IBM Plex Mono; OFL licence files |
 | `diary/ooty/assets/plates/` | 17 graded 1200-ish px photographs |
@@ -116,15 +116,19 @@ notebook is marked `noindex, nofollow`; it is a private family book.
 
 ### Data notes
 
-- 5 days, 4 nights. Driving total **1,280 km** (fuel is budgeted for 1,300 km
+- 5 days, 4 nights. Driving total **1,370 km** (fuel is budgeted for 1,400 km
   with local running).
 - 5 chapters: I Up the ghat (day 1), II One day in Ooty (2), III The tea side
   (3), IV Avalanche & the pines (4), V The road home (5).
+- **Day 5** comes home the long way round: Ooty → Gudalur → Mudumalai →
+  Bandipur → Gundlupet → Mysuru → Bengaluru → Potheri, **615 km, 11–12 hours**.
+  Cars may not cross Bandipur at night; leave Ooty by 4:30 am, fill at Gudalur,
+  and keep to the Gudalur road (not the quota-limited Kalhatti ghat).
 - One base: Sun Bright Inn, Gori Shola Road, Charring Cross, Ooty (4 nights),
   then home at Potheri on 3 Jan. The homestay is booked. Before driving, confirm
   the heater, hot water, parking and a family room; New Year week is peak season.
-- Budget: Stays ₹32,000 · Fuel ₹11,000 · Tolls & parking ₹2,500 · Food ₹10,000
-  · Entries, boats & train ₹4,000 · Buffer ₹5,000 · **Total ₹64,500**.
+- Budget: Stays ₹32,000 · Fuel ₹12,000 · Tolls & parking ₹2,500 · Food ₹10,000
+  · Entries, boats & train ₹4,000 · Buffer ₹5,000 · **Total ₹65,500**.
 - Key plan facts to re-check before travel: the Nilgiri Mountain Railway
   Coonoor–Ooty services on Friday 1 January (56139 09:15 → 10:20, 56137 14:00
   → 15:05); New Year opening hours for the Botanical Garden, boat house and tea
@@ -140,7 +144,7 @@ notebook is marked `noindex, nofollow`; it is a private family book.
   Photos are looked up by key. The **Field guide** tab reads the top-level
   `guide` (big, more, smalls, family, end), all pointing at the same photo keys.
 - After changing anything in `diary/ooty/`, bump `CACHE` in
-  `diary/ooty/sw.js` from `nilgiri-v7` to the next number. Do the same for
+  `diary/ooty/sw.js` from `nilgiri-v8` to the next number. Do the same for
   `fieldbooks-v4` in `diary/sw.js` after changing the shelf. The root doorway
   uses `kerala-gateway-v33` in the root `sw.js`; Volume I uses `kerala-app-v32`
   in `kerala/sw.js`.
